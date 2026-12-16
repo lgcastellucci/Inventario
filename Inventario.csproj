@@ -101,9 +101,7 @@
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="packages.config" />
-    <Content Include="ConnectionStrings.config" Condition="Exists('ConnectionStrings.config')" />
     <Content Include="Segredos.config" Condition="Exists('Segredos.config')" />
-    <None Include="ConnectionStrings.example.config" />
     <None Include="Segredos.example.config" />
     <None Include="README.md" />
     <None Include=".gitignore" />
