@@ -25,6 +25,8 @@ Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo
 3. Informe a conexão em `Web.config` para desenvolvimento e em `Web.Release.config` para publicação em Release.
 4. Cadastre a conta e seu nome de exibição na tabela `INV_Usuario`, usando uma senha forte. A senha fica armazenada em texto no banco; restrinja o acesso direto a essa tabela.
 
+Os horários de movimentação e de acesso usam o fuso `E. South America Standard Time` (horário de Brasília).
+
 ## Publicação
 
 - Publique em modo **Release** para uma pasta e envie por FTP ou Web Deploy.
