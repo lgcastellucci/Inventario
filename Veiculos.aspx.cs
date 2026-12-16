@@ -1,0 +1,28 @@
+﻿using System;
+using System.Linq;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using Dapper;
+using Inventario.Models;
+
+namespace Inventario
+{
+    public partial class Veiculos : Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            int id;
+            int.TryParse(Request.QueryString["id"], out id);
+            using (var db = Db.Abrir())
+            {
+                litNome.Text = db.Query<string>("SELECT Nome FROM INV_Local WHERE Id = @id", new { id }).FirstOrDefault();
+                var lista = db.Query<string>(
+                    "SELECT v.Chassi FROM INV_vwLocalAtual a JOIN INV_Veiculo v ON v.Id = a.VeiculoId WHERE a.LocalId = @id ORDER BY v.Chassi",
+                    new { id }).ToList();
+                litTotal.Text = "Veículos neste local: " + lista.Count;
+                rptVeiculos.DataSource = lista;
+                rptVeiculos.DataBind();
+            }
+        }
+    }
+}

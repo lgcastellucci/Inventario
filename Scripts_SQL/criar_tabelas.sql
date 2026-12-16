@@ -1,0 +1,34 @@
+﻿-- Script de criação das tabelas do sistema de inventário
+-- As tabelas começam com o prefixo INV_ para indicar que pertencem ao módulo de inventário
+
+CREATE TABLE INV_Veiculo (
+  Id INT IDENTITY PRIMARY KEY,
+  Chassi VARCHAR(30) NOT NULL UNIQUE
+);
+
+CREATE TABLE INV_Local (
+  Id INT IDENTITY PRIMARY KEY,
+  Nome NVARCHAR(80) NOT NULL UNIQUE,
+  Cidade NVARCHAR(60) NOT NULL,
+  Ativo BIT NOT NULL DEFAULT 1
+);
+
+CREATE TABLE INV_Movimentacao (
+  Id INT IDENTITY PRIMARY KEY,
+  VeiculoId INT NOT NULL REFERENCES INV_Veiculo(Id),
+  LocalId INT NOT NULL REFERENCES INV_Local(Id),
+  DataHora DATETIME NOT NULL,
+  Observacao NVARCHAR(200) NULL,
+  Cancelada BIT NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IX_INV_Movimentacao ON INV_Movimentacao (VeiculoId, DataHora DESC, Id DESC);
+GO
+
+CREATE VIEW INV_vwLocalAtual AS
+SELECT VeiculoId, LocalId, DataHora FROM (
+  SELECT VeiculoId, LocalId, DataHora,
+         ROW_NUMBER() OVER (PARTITION BY VeiculoId ORDER BY DataHora DESC, Id DESC) AS N
+  FROM INV_Movimentacao WHERE Cancelada = 0) t
+WHERE N = 1;
+GO

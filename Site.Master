@@ -1,0 +1,26 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Inventario.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inventário de automóveis</title>
+    <link rel="stylesheet" href="Content/site.css" />
+</head>
+<body>
+    <form runat="server">
+        <main>
+            <asp:ContentPlaceHolder ID="Conteudo" runat="server" />
+        </main>
+    </form>
+    <% if (Request.IsAuthenticated)
+        { %>
+    <nav>
+        <a href="Default.aspx">Pesquisar</a>
+        <a href="Movimentar.aspx">Movimentar</a>
+        <a href="Locais.aspx">Locais</a>
+    </nav>
+    <% } %>
+</body>
+</html>

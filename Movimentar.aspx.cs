@@ -1,0 +1,72 @@
+﻿using System;
+using System.Linq;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using Dapper;
+using Inventario.Models;
+using System.Data;
+namespace Inventario
+{
+    public partial class Movimentar : Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (IsPostBack) return;
+            txtChassi.Text = Db.Chassi(Request.QueryString["chassi"]);
+            using (var db = Db.Abrir())
+            {
+                ddlLocal.DataSource = db.Query<Local>("SELECT * FROM INV_Local WHERE Ativo = 1 ORDER BY Nome").ToList();
+                ddlLocal.DataBind();
+            }
+        }
+
+        protected void Salvar(object sender, EventArgs e)
+        {
+            var chassi = Db.Chassi(txtChassi.Text);
+            var localId = int.Parse(ddlLocal.SelectedValue);
+            if (chassi == "" || chassi.Length > 30 || localId == 0)
+            {
+                Erro("Informe o chassi (até 30 caracteres) e o local.");
+                return;
+            }
+
+            using (var db = Db.Abrir())
+            using (var tx = db.BeginTransaction(IsolationLevel.Serializable))
+            {
+                var id = db.Query<int?>("SELECT Id FROM INV_Veiculo WHERE Chassi = @chassi", new { chassi }, tx).FirstOrDefault();
+                if (id == null)
+                {
+                    if (!chkCadastrar.Checked)
+                    {
+                        pnlCadastrar.Visible = true;
+                        Erro("Chassi não cadastrado. Confira o número e marque a opção para cadastrar.");
+                        return;
+                    }
+                    id = db.ExecuteScalar<int>("INSERT INV_Veiculo (Chassi) VALUES (@chassi); SELECT CAST(SCOPE_IDENTITY() AS INT)", new { chassi }, tx);
+                }
+                var atual = db.Query<int?>("SELECT LocalId FROM INV_vwLocalAtual WHERE VeiculoId = @id", new { id }, tx).FirstOrDefault();
+                if (atual == localId)
+                {
+                    Erro("O veículo já está neste local.");
+                    return;
+                }
+                var inseridos = db.Execute(
+                    @"INSERT INV_Movimentacao (VeiculoId, LocalId, DataHora, Observacao)
+                      SELECT @id, Id, @data, @observacao FROM INV_Local WHERE Id = @localId AND Ativo = 1",
+                    new { id, localId, data = Db.Agora(), observacao = txtObservacao.Text.Trim() }, tx);
+                if (inseridos == 0)
+                {
+                    Erro("Escolha um local ativo.");
+                    return;
+                }
+                tx.Commit();
+            }
+            Response.Redirect("~/Default.aspx?chassi=" + Uri.EscapeDataString(chassi));
+        }
+
+        private void Erro(string mensagem)
+        {
+            litErro.Text = "<p class='erro' role='alert'>" + mensagem + "</p>";
+        }
+    }
+}

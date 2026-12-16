@@ -1,0 +1,27 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Locais.aspx.cs" Inherits="Inventario.Locais" %>
+
+<asp:Content ContentPlaceHolderID="Conteudo" runat="server">
+    <h1>Locais</h1>
+    <asp:Literal ID="litErro" runat="server" EnableViewState="false" />
+    <label for="txtNome">Nome</label>
+    <asp:TextBox ID="txtNome" runat="server" MaxLength="80" />
+    <label for="txtCidade">Cidade</label>
+    <asp:TextBox ID="txtCidade" runat="server" MaxLength="60" />
+    <asp:CheckBox ID="chkAtivo" runat="server" CssClass="marcar" Text="Ativo" Checked="true" />
+    <asp:Button ID="btnSalvar" runat="server" Text="Salvar local" OnClick="Salvar" />
+    <asp:Repeater ID="rptLocais" runat="server">
+        <HeaderTemplate>
+            <ul>
+        </HeaderTemplate>
+        <ItemTemplate>
+            <li class='<%# (bool)Eval("Ativo") ? "" : "inativo" %>'>
+                <b><%#: Eval("Nome") %></b>
+                <small><%#: Eval("Cidade") %><%# (bool)Eval("Ativo") ? "" : " (inativo)" %></small>
+                <a href='Veiculos.aspx?id=<%# Eval("Id") %>'>Ver veículos</a>
+                <a href='Locais.aspx?id=<%# Eval("Id") %>'>Editar</a>
+            ' </li>
+            ' </li>
+        </ItemTemplate>
+        <FooterTemplate></ul></FooterTemplate>
+    </asp:Repeater>
+</asp:Content>
