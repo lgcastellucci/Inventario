@@ -1,0 +1,22 @@
+# Segredos
+ConnectionStrings.config
+Segredos.config
+
+# Build e pacotes
+bin/
+obj/
+packages/
+
+# Visual Studio e publicação
+.vs/
+*.user
+*.suo
+*.pubxml
+*.publishsettings
+PublishScripts/
+publish/
+
+# Outros
+*.log
+*.zip
+Thumbs.db

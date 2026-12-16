@@ -1,0 +1,33 @@
+﻿# Inventário de Automóveis
+
+Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo chassi) e por onde ele passou.
+
+## Funcionalidades
+
+- Pesquisa por chassi, com local atual e histórico
+- Movimentação entre locais (pátio, oficina, pintura etc.)
+- Cancelamento de movimentação, sem apagar o registro
+- Cadastro e inativação de locais
+- Lista de veículos por local
+- Login de usuário único
+
+## Tecnologias
+
+- ASP.NET Web Forms (.NET Framework 4.8)
+- SQL Server e Dapper
+- CSS próprio
+
+## Como configurar
+
+1. Abra `Inventario.sln` no Visual Studio e restaure os pacotes NuGet.
+2. Execute `Scripts_SQL/criar_tabelas.sql` no banco (SSMS). As tabelas e a view usam o prefixo `INV_`, pois o banco é compartilhado.
+3. Copie `ConnectionStrings.example.config` para `ConnectionStrings.config` e informe a conexão.
+4. Copie `Segredos.example.config` para `Segredos.config` e defina usuário e senha.
+
+Os dois arquivos sem `.example` não são enviados ao Git.
+
+## Publicação
+
+- Publique em modo **Release** para uma pasta e envie por FTP ou Web Deploy.
+- Confira se `ConnectionStrings.config` e `Segredos.config` foram para o servidor.
+- O domínio precisa ter HTTPS, pois a aplicação redireciona para ele.
