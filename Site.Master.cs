@@ -18,6 +18,9 @@ namespace Inventario
                     NomeUsuario = db.QueryFirstOrDefault<string>(
                         "SELECT Nome FROM INV_Usuario WHERE Usuario = @usuario",
                         new { usuario = Context.User.Identity.Name });
+                    db.Execute(
+                        "INSERT INTO INV_LogAcesso (Usuario, Pagina, Metodo) VALUES (@usuario, @pagina, @metodo)",
+                        new { usuario = Context.User.Identity.Name, pagina = Request.AppRelativeCurrentExecutionFilePath, metodo = Request.HttpMethod });
                 }
 
                 if (string.IsNullOrWhiteSpace(NomeUsuario))

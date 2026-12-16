@@ -157,7 +157,7 @@ a.link {
 
 input[type=submit].botao-sair {
     width: auto;
-    min-height: 44px;
+    min-height: 40px;
     margin: 0;
     padding: 8px 12px;
     background: transparent;

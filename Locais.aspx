@@ -19,8 +19,7 @@
                 <small><%#: Eval("Cidade") %><%# (bool)Eval("Ativo") ? "" : " (inativo)" %></small>
                 <a href='Veiculos.aspx?id=<%# Eval("Id") %>'>Ver veículos</a>
                 <a href='Locais.aspx?id=<%# Eval("Id") %>'>Editar</a>
-            ' </li>
-            ' </li>
+            </li>
         </ItemTemplate>
         <FooterTemplate></ul></FooterTemplate>
     </asp:Repeater>

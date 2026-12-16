@@ -10,6 +10,7 @@ Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo
 - Cadastro e inativação de locais
 - Lista de veículos por local
 - Login de usuário único
+- Registro de acessos autenticados às páginas
 
 ## Tecnologias
 
@@ -22,8 +23,7 @@ Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo
 1. Abra `Inventario.sln` no Visual Studio e restaure os pacotes NuGet.
 2. Execute `Scripts_SQL/criar_tabelas.sql` no banco (SSMS). As tabelas e a view usam o prefixo `INV_`, pois o banco é compartilhado.
 3. Informe a conexão em `Web.config` para desenvolvimento e em `Web.Release.config` para publicação em Release.
-4. Cadastre a conta e seu nome de exibição na tabela `INV_Usuario`, usando uma senha forte. A senha fica armazenada em texto no banco; restrinja o acesso direto a essa tabela:
-
+4. Cadastre a conta e seu nome de exibição na tabela `INV_Usuario`, usando uma senha forte. A senha fica armazenada em texto no banco; restrinja o acesso direto a essa tabela.
 
 ## Publicação
 
