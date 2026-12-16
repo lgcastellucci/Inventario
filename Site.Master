@@ -10,6 +10,12 @@
 </head>
 <body>
     <form runat="server">
+        <% if (Request.IsAuthenticated)
+            { %>
+        <header class="usuario-autenticado">
+            <span>Olá, <strong><%= Server.HtmlEncode(NomeUsuario) %></strong></span>
+        </header>
+        <% } %>
         <main>
             <asp:ContentPlaceHolder ID="Conteudo" runat="server" />
         </main>

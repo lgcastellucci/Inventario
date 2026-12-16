@@ -1,24 +1,175 @@
-﻿:root{--asfalto:#22303c;--fundo:#eef1f3;--papel:#fff;--faixa:#f5c400;--texto:#18222b;--suave:#5b6975}
-*{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.45 "Segoe UI",Roboto,sans-serif;padding-bottom:80px}
-main{max-width:520px;margin:auto;padding:16px}
-h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:28px}
-label{display:block;margin:12px 0 4px;font-weight:600}
-input,select,.botao{width:100%;min-height:48px;font:inherit;border-radius:8px;border:1px solid #aab4bd;padding:10px;background:var(--papel);color:var(--texto)}
-input[type=submit],.botao{display:block;margin-top:16px;background:var(--faixa);border:0;font-weight:700;text-align:center;text-decoration:none}
-.marcar input{width:auto;min-height:0;margin-right:8px}
-.chassi{font-family:Consolas,monospace;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase}
-.atual{margin-top:20px;padding:16px;background:var(--asfalto);color:#fff;border-left:10px solid var(--faixa);border-radius:8px}
-.atual strong{display:block;font-size:1.8rem;line-height:1.2;margin:4px 0}
-ul{list-style:none;padding:0}
-li{background:var(--papel);padding:12px;border-radius:8px;margin-bottom:8px}
-li small{display:block;color:var(--suave)}
-li a{display:inline-block;padding:10px 16px 4px 0;color:var(--texto)}
-.historico li{border-left:4px solid var(--asfalto)}
-.cancelada,.inativo{opacity:.55}
-a.link{display:inline-block;min-height:44px;padding:10px 0 0;text-decoration:underline}
-.marcar label{display:inline}
-.erro{background:#fde5e3;color:#8c1d13;padding:12px;border-radius:8px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--asfalto)}
-nav a{flex:1;text-align:center;padding:18px 4px;color:#fff;text-decoration:none}
-:focus-visible{outline:3px solid #1769aa;outline-offset:2px}
+﻿:root {
+    --asfalto: #22303c;
+    --fundo: #eef1f3;
+    --papel: #fff;
+    --faixa: #f5c400;
+    --texto: #18222b;
+    --suave: #5b6975
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 17px/1.45 "Segoe UI",Roboto,sans-serif;
+    padding-bottom: 80px
+}
+
+main {
+    max-width: 520px;
+    margin: auto;
+    padding: 16px
+}
+
+h1 {
+    font-size: 1.5rem
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin-top: 28px
+}
+
+label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600
+}
+
+input, select, .botao {
+    width: 100%;
+    min-height: 48px;
+    font: inherit;
+    border-radius: 8px;
+    border: 1px solid #aab4bd;
+    padding: 10px;
+    background: var(--papel);
+    color: var(--texto)
+}
+
+    input[type=submit], .botao {
+        display: block;
+        margin-top: 16px;
+        background: var(--faixa);
+        border: 0;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none
+    }
+
+.marcar input {
+    width: auto;
+    min-height: 0;
+    margin-right: 8px
+}
+
+.chassi {
+    font-family: Consolas,monospace;
+    font-size: 1.3rem;
+    letter-spacing: .08em;
+    text-transform: uppercase
+}
+
+.atual {
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--asfalto);
+    color: #fff;
+    border-left: 10px solid var(--faixa);
+    border-radius: 8px
+}
+
+    .atual strong {
+        display: block;
+        font-size: 1.8rem;
+        line-height: 1.2;
+        margin: 4px 0
+    }
+
+ul {
+    list-style: none;
+    padding: 0
+}
+
+li {
+    background: var(--papel);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 8px
+}
+
+    li small {
+        display: block;
+        color: var(--suave)
+    }
+
+    li a {
+        display: inline-block;
+        padding: 10px 16px 4px 0;
+        color: var(--texto)
+    }
+
+.historico li {
+    border-left: 4px solid var(--asfalto)
+}
+
+.cancelada, .inativo {
+    opacity: .55
+}
+
+a.link {
+    display: inline-block;
+    min-height: 44px;
+    padding: 10px 0 0;
+    text-decoration: underline
+}
+
+.marcar label {
+    display: inline
+}
+
+.erro {
+    background: #fde5e3;
+    color: #8c1d13;
+    padding: 12px;
+    border-radius: 8px
+}
+
+.usuario-autenticado {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    text-align: right;
+    color: var(--suave);
+    font-size: .9rem
+}
+
+.usuario-autenticado strong {
+    color: var(--texto)
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    background: var(--asfalto)
+}
+
+    nav a {
+        flex: 1;
+        text-align: center;
+        padding: 18px 4px;
+        color: #fff;
+        text-decoration: none
+    }
+
+:focus-visible {
+    outline: 3px solid #1769aa;
+    outline-offset: 2px
+}

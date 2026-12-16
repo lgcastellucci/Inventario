@@ -1,6 +1,29 @@
-﻿namespace Inventario
+﻿using System;
+using Dapper;
+using Inventario.Models;
+
+namespace Inventario
 {
     public partial class SiteMaster : System.Web.UI.MasterPage
     {
+        public string NomeUsuario { get; private set; }
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (Request.IsAuthenticated)
+            {
+                using (var db = Db.Abrir())
+                {
+                    NomeUsuario = db.QueryFirstOrDefault<string>(
+                        "SELECT Nome FROM INV_Usuario WHERE Usuario = @usuario",
+                        new { usuario = Context.User.Identity.Name });
+                }
+
+                if (string.IsNullOrWhiteSpace(NomeUsuario))
+                {
+                    throw new InvalidOperationException("O usuário autenticado não possui um nome de exibição cadastrado.");
+                }
+            }
+        }
     }
 }
