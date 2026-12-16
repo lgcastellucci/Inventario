@@ -1,6 +1,12 @@
 ﻿-- Script de criação das tabelas do sistema de inventário
 -- As tabelas começam com o prefixo INV_ para indicar que pertencem ao módulo de inventário
 
+CREATE TABLE INV_Usuario (
+  Usuario NVARCHAR(100) NOT NULL PRIMARY KEY,
+  Senha NVARCHAR(255) NOT NULL,
+  Nome NVARCHAR(255) NOT NULL,
+);
+
 CREATE TABLE INV_Veiculo (
   Id INT IDENTITY PRIMARY KEY,
   Chassi VARCHAR(30) NOT NULL UNIQUE
@@ -32,3 +38,7 @@ SELECT VeiculoId, LocalId, DataHora FROM (
   FROM INV_Movimentacao WHERE Cancelada = 0) t
 WHERE N = 1;
 GO
+
+
+insert into INV_Usuario (Usuario, Senha, Nome) values ('admin', '123', 'Administrador');
+

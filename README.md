@@ -22,12 +22,13 @@ Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo
 1. Abra `Inventario.sln` no Visual Studio e restaure os pacotes NuGet.
 2. Execute `Scripts_SQL/criar_tabelas.sql` no banco (SSMS). As tabelas e a view usam o prefixo `INV_`, pois o banco é compartilhado.
 3. Informe a conexão em `Web.config` para desenvolvimento e em `Web.Release.config` para publicação em Release.
-4. Copie `Segredos.example.config` para `Segredos.config` e defina usuário e senha.
+4. Cadastre o usuário de acesso ao sistema na tabela `INV_Usuario`, usando uma senha forte. A senha fica armazenada em texto no banco; restrinja o acesso direto a essa tabela:
 
-`Segredos.config` não é enviado ao Git. Não versione credenciais reais nos arquivos de configuração.
+   ```sql
+   INSERT INTO INV_Usuario (Usuario, Senha) VALUES (N'seu_usuario', N'sua_senha');
+   ```
 
 ## Publicação
 
 - Publique em modo **Release** para uma pasta e envie por FTP ou Web Deploy.
-- Confira se `Segredos.config` foi para o servidor.
 - O domínio precisa ter HTTPS, pois a aplicação redireciona para ele.

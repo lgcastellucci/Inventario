@@ -1,6 +1,5 @@
 # Segredos
 ConnectionStrings.config
-Segredos.config
 
 # Build e pacotes
 bin/

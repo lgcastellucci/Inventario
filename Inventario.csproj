@@ -101,8 +101,6 @@
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="packages.config" />
-    <Content Include="Segredos.config" Condition="Exists('Segredos.config')" />
-    <None Include="Segredos.example.config" />
     <None Include="README.md" />
     <None Include=".gitignore" />
     <None Include="Web.Release.config">
