@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Web.Security;
 using Dapper;
 using Inventario.Models;
 
@@ -24,6 +25,12 @@ namespace Inventario
                     throw new InvalidOperationException("O usuário autenticado não possui um nome de exibição cadastrado.");
                 }
             }
+        }
+
+        protected void Sair(object sender, EventArgs e)
+        {
+            FormsAuthentication.SignOut();
+            Response.Redirect(FormsAuthentication.LoginUrl);
         }
     }
 }
