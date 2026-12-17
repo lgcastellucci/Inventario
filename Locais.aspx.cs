@@ -19,7 +19,8 @@ namespace Inventario
             if (IsPostBack) return;
             using (var db = Db.Abrir())
             {
-                var lista = db.Query<Local>("SELECT * FROM INV_Local ORDER BY Ativo DESC, Nome").ToList();
+                var lista = db.Query<Local>(@"SELECT l.*, (SELECT COUNT(*) FROM INV_vwLocalAtual a WHERE a.LocalId = l.Id) AS Veiculos
+                                              FROM INV_Local l ORDER BY l.Ativo DESC, l.Nome").ToList();
                 var local = lista.FirstOrDefault(l => l.Id == Id);
                 if (local != null)
                 {

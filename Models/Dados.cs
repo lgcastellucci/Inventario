@@ -42,6 +42,7 @@ namespace Inventario.Models
         public string Nome { get; set; }
         public string Cidade { get; set; }
         public bool Ativo { get; set; }
+        public int Veiculos { get; set; }
     }
 
     public class Passagem

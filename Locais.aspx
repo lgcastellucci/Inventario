@@ -11,14 +11,18 @@
     <asp:Button ID="btnSalvar" runat="server" Text="Salvar local" OnClick="Salvar" />
     <asp:Repeater ID="rptLocais" runat="server">
         <HeaderTemplate>
-            <ul>
+            <ul class="locais">
         </HeaderTemplate>
         <ItemTemplate>
             <li class='<%# (bool)Eval("Ativo") ? "" : "inativo" %>'>
-                <b><%#: Eval("Nome") %></b>
-                <small><%#: Eval("Cidade") %><%# (bool)Eval("Ativo") ? "" : " (inativo)" %></small>
-                <a href='Veiculos.aspx?id=<%# Eval("Id") %>'>Ver veículos</a>
-                <a href='Locais.aspx?id=<%# Eval("Id") %>'>Editar</a>
+                <a class="local-info" href='Veiculos.aspx?id=<%# Eval("Id") %>'>
+                    <span>
+                        <b><%#: Eval("Nome") %></b>
+                        <small><%#: Eval("Cidade") %><%# (bool)Eval("Ativo") ? "" : " (inativo)" %></small>
+                    </span>
+                    <strong class="qtd" title="Veículos neste local"><%# Eval("Veiculos") %></strong>
+                </a>
+                <a class="local-editar" href='Locais.aspx?id=<%# Eval("Id") %>' title="Editar" aria-label="Editar local">&#9998;</a>
             </li>
         </ItemTemplate>
         <FooterTemplate></ul></FooterTemplate>

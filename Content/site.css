@@ -192,6 +192,48 @@ li {
     opacity: 1
 }
 
+.locais li {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    box-shadow: 0 1px 2px rgba(34,48,60,.08)
+}
+
+.locais li a {
+    padding: 0
+}
+
+.locais .local-info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 4px 14px 14px;
+    text-decoration: none
+}
+
+.locais .qtd {
+    font-size: 1.8rem;
+    line-height: 1
+}
+
+.locais .local-editar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--suave);
+    text-decoration: none;
+    opacity: .6
+}
+
+.locais .local-editar:hover, .locais .local-editar:focus-visible {
+    opacity: 1
+}
+
 .cancelada, .inativo {
     opacity: .55
 }
