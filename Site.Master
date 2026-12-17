@@ -26,7 +26,7 @@
     <nav>
         <a href="Default.aspx">Veículos</a>
         <a href="Locais.aspx">Locais</a>
-        <a href="Locais.aspx">Relatórios</a>
+        <a href="Relatorios.aspx">Relatórios</a>
     </nav>
     <% } %>
 </body>

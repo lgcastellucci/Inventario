@@ -234,6 +234,67 @@ li {
     opacity: 1
 }
 
+.abas {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px
+}
+
+.abas a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 6px;
+    border-radius: 8px;
+    background: var(--papel);
+    color: var(--texto);
+    text-decoration: none;
+    font-size: .9rem
+}
+
+.abas a.ativa {
+    background: var(--asfalto);
+    color: #fff;
+    font-weight: 700
+}
+
+.relatorio-local {
+    background: var(--papel);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(34,48,60,.08)
+}
+
+.relatorio-local header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.relatorio-local small {
+    display: block;
+    color: var(--suave)
+}
+
+.relatorio-local .qtd {
+    font-size: 1.8rem;
+    line-height: 1
+}
+
+.relatorio-local ul {
+    margin: 10px 0 0
+}
+
+.relatorio-local li {
+    background: var(--fundo);
+    margin-bottom: 6px;
+    padding: 6px 12px
+}
+
+.observacao {
+    font-style: italic
+}
+
 .cancelada, .inativo {
     opacity: .55
 }

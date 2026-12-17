@@ -69,6 +69,13 @@
     <Compile Include="Locais.aspx.designer.cs">
       <DependentUpon>Locais.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Relatorios.aspx.cs">
+      <DependentUpon>Relatorios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Relatorios.aspx.designer.cs">
+      <DependentUpon>Relatorios.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Veiculos.aspx.cs">
       <DependentUpon>Veiculos.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -94,6 +101,7 @@
     <Content Include="Default.aspx" />
     <Content Include="Movimentar.aspx" />
     <Content Include="Locais.aspx" />
+    <Content Include="Relatorios.aspx" />
     <Content Include="Veiculos.aspx" />
     <Content Include="Entrar.aspx" />
     <Content Include="Site.Master" />

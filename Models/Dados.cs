@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Globalization;
@@ -43,6 +44,19 @@ namespace Inventario.Models
         public string Cidade { get; set; }
         public bool Ativo { get; set; }
         public int Veiculos { get; set; }
+    }
+
+    public class LocalVeiculo
+    {
+        public int LocalId { get; set; }
+        public string Chassi { get; set; }
+    }
+
+    public class LocalRelatorio
+    {
+        public string Nome { get; set; }
+        public string Cidade { get; set; }
+        public List<string> Veiculos { get; set; }
     }
 
     public class Passagem
