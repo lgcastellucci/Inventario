@@ -2,7 +2,8 @@
 -- As tabelas começam com o prefixo INV_ para indicar que pertencem ao módulo de inventário
 
 CREATE TABLE INV_Usuario (
-  Usuario NVARCHAR(100) NOT NULL PRIMARY KEY,
+  Id INT IDENTITY PRIMARY KEY,
+  Usuario NVARCHAR(100) NOT NULL UNIQUE,
   Nome NVARCHAR(255) NOT NULL,
   Senha NVARCHAR(255) NOT NULL
 );
@@ -33,6 +34,7 @@ CREATE TABLE INV_Movimentacao (
   Id INT IDENTITY PRIMARY KEY,
   VeiculoId INT NOT NULL REFERENCES INV_Veiculo(Id),
   LocalId INT NOT NULL REFERENCES INV_Local(Id),
+  UsuarioId INT NULL REFERENCES INV_Usuario(Id),
   DataHora DATETIME NOT NULL,
   Observacao NVARCHAR(200) NULL,
   Cancelada BIT NOT NULL DEFAULT 0

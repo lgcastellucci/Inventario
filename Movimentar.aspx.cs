@@ -51,9 +51,9 @@ namespace Inventario
                     return;
                 }
                 var inseridos = db.Execute(
-                    @"INSERT INV_Movimentacao (VeiculoId, LocalId, DataHora, Observacao)
-                      SELECT @id, Id, @data, @observacao FROM INV_Local WHERE Id = @localId AND Ativo = 1",
-                    new { id, localId, data = Db.Agora(), observacao = txtObservacao.Text.Trim() }, tx);
+                    @"INSERT INV_Movimentacao (VeiculoId, LocalId, UsuarioId, DataHora, Observacao)
+                      SELECT @id, l.Id, (SELECT Id FROM INV_Usuario WHERE Usuario = @usuario), @data, @observacao FROM INV_Local l WHERE l.Id = @localId AND l.Ativo = 1",
+                    new { id, localId, usuario = User.Identity.Name, data = Db.Agora(), observacao = txtObservacao.Text.Trim() }, tx);
                 if (inseridos == 0)
                 {
                     Erro("Escolha um local ativo.");

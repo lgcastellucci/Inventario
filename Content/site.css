@@ -74,6 +74,12 @@ input, select, .botao {
     text-transform: uppercase
 }
 
+.atual .resumo-mov {
+    display: block;
+    margin-top: 6px;
+    color: #c5ced6
+}
+
 .atual {
     margin-top: 20px;
     padding: 16px;
