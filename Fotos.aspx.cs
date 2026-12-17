@@ -21,7 +21,7 @@ namespace Inventario
             using (var db = Db.Abrir())
             {
                 var movimentacao = db.QueryFirstOrDefault<MovimentacaoFotos>(
-                    @"SELECT m.Id, v.Chassi, l.Nome, m.DataHora, m.Observacao, m.Cancelada
+                    @"SELECT m.Id, v.Chassi, l.Nome + N' - ' + l.Cidade AS Nome, m.DataHora, m.Observacao, m.Cancelada
                       FROM INV_Movimentacao m
                       JOIN INV_Veiculo v ON v.Id = m.VeiculoId
                       JOIN INV_Local l ON l.Id = m.LocalId

@@ -14,7 +14,7 @@ namespace Inventario
             int.TryParse(Request.QueryString["id"], out id);
             using (var db = Db.Abrir())
             {
-                litNome.Text = db.Query<string>("SELECT Nome FROM INV_Local WHERE Id = @id", new { id }).FirstOrDefault();
+                litNome.Text = db.Query<string>("SELECT Nome + N' - ' + Cidade FROM INV_Local WHERE Id = @id", new { id }).FirstOrDefault();
                 var lista = db.Query<LocalVeiculo>(
                     "SELECT v.Chassi, ISNULL(v.Observacao, '') AS Observacao FROM INV_vwLocalAtual a JOIN INV_Veiculo v ON v.Id = a.VeiculoId WHERE a.LocalId = @id ORDER BY v.Chassi",
                     new { id }).ToList();

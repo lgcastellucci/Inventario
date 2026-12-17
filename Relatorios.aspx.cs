@@ -83,7 +83,7 @@ namespace Inventario
                 litResumo.Text = string.Format(
                     "<section class='atual'><small>Chassi</small><strong>{0}</strong>{4}<span>{1}</span><small class='resumo-mov'>{2} movimentações ({3} canceladas)</small></section>",
                     Server.HtmlEncode(chassi),
-                    atual == null ? "Sem local atual" : "Local atual: " + Server.HtmlEncode(atual.Nome),
+                    atual == null ? "Sem local atual" : "Local atual: " + Server.HtmlEncode(atual.Nome + " - " + atual.Cidade),
                     validas, lista.Count - validas,
                     string.IsNullOrWhiteSpace(obsVeiculo) ? "" : "<small class='resumo-mov observacao'>Observação do veículo: " + Server.HtmlEncode(obsVeiculo) + "</small>");
                 rptMovimentos.DataSource = lista;

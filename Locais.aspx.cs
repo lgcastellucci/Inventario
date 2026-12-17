@@ -70,7 +70,7 @@ namespace Inventario
             catch (SqlException ex)
             {
                 if (ex.Number != 2627 && ex.Number != 2601) throw;
-                Erro("Já existe um local com esse nome.");
+                Erro("Já existe um local com esse nome nessa cidade.");
                 return;
             }
             Response.Redirect("~/Locais.aspx");

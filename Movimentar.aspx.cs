@@ -19,7 +19,7 @@ namespace Inventario
             txtChassi.Text = Db.Chassi(Request.QueryString["chassi"]);
             using (var db = Db.Abrir())
             {
-                ddlLocal.DataSource = db.Query<Local>("SELECT * FROM INV_Local WHERE Ativo = 1 ORDER BY Nome").ToList();
+                ddlLocal.DataSource = db.Query<Local>("SELECT Id, Nome + N' - ' + Cidade AS Nome FROM INV_Local WHERE Ativo = 1 ORDER BY Nome, Cidade").ToList();
                 ddlLocal.DataBind();
                 CarregarObservacaoVeiculo(db);
             }
