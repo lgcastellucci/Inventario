@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Configuration;
 using System.Data.SqlClient;
+using System.Globalization;
+using System.Linq;
+using System.Text;
 
 namespace Inventario.Models
 {
@@ -16,6 +19,15 @@ namespace Inventario.Models
         public static string Chassi(string valor)
         {
             return (valor ?? "").Replace(" ", "").ToUpperInvariant();
+        }
+
+        // Minúsculas, sem acentos e sem espaços. Grave o usuário sempre neste formato.
+        public static string Login(string valor)
+        {
+            var letras = (valor ?? "").Normalize(NormalizationForm.FormD)
+                .Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark
+                            && !char.IsWhiteSpace(c));
+            return new string(letras.ToArray()).Normalize(NormalizationForm.FormC).ToLowerInvariant();
         }
 
         public static DateTime Agora()

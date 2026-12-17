@@ -9,13 +9,14 @@ namespace Inventario
     {
         protected void Acessar(object sender, EventArgs e)
         {
-            const string sql = "SELECT Usuario FROM INV_Usuario WHERE Usuario = @usuario AND Senha = @senha";
+            const string sql = "SELECT Usuario, Senha FROM INV_Usuario WHERE Usuario = @usuario";
             using (var db = Db.Abrir())
             {
-                var usuario = db.QueryFirstOrDefault<string>(sql, new { usuario = txtUsuario.Text, senha = txtSenha.Text });
-                if (!string.IsNullOrEmpty(usuario))
+                var conta = db.QueryFirstOrDefault(sql, new { usuario = Db.Login(txtUsuario.Text) });
+                // A senha é comparada aqui para diferenciar maiúsculas, minúsculas, acentos e espaços
+                if (conta != null && string.Equals((string)conta.Senha, txtSenha.Text, StringComparison.Ordinal))
                 {
-                    FormsAuthentication.SetAuthCookie(usuario, true);
+                    FormsAuthentication.SetAuthCookie((string)conta.Usuario, true);
                     Response.Redirect("~/Default.aspx");
                 }
             }
