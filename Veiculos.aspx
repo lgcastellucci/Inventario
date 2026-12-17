@@ -9,9 +9,21 @@
             <ul class="veiculos">
         </HeaderTemplate>
         <ItemTemplate>
-            <li><a href='Default.aspx?chassi=<%# Uri.EscapeDataString((string)Container.DataItem) %>'><span><small class="rotulo">Chassi</small><span class="chassi"><%#: Container.DataItem %></span></span><span class="seta" aria-hidden="true">&rsaquo;</span></a></li>
+            <li>
+                <a href='Default.aspx?chassi=<%# Uri.EscapeDataString(((Inventario.Models.LocalVeiculo)Container.DataItem).Chassi) %>'>
+                    <span>
+                        <small class="rotulo">Chassi</small><span class="chassi"><%#: ((Inventario.Models.LocalVeiculo)Container.DataItem).Chassi %></span>
+                    </span>
+                    <asp:PlaceHolder runat="server" Visible='<%# !string.IsNullOrWhiteSpace(((Inventario.Models.LocalVeiculo)Container.DataItem).Observacao) %>'>
+                        <span class="ocorrencia"><%#: ((Inventario.Models.LocalVeiculo)Container.DataItem).Observacao %></span>
+                    </asp:PlaceHolder>
+                    <span class="seta" aria-hidden="true">&rsaquo;</span>
+                </a>
+            </li>
         </ItemTemplate>
-        <FooterTemplate></ul></FooterTemplate>
+        <FooterTemplate>
+            </ul>
+        </FooterTemplate>
     </asp:Repeater>
 
 </asp:Content>

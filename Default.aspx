@@ -20,7 +20,11 @@
                 <b><%#: Eval("Nome") %></b>
                 <small><%#: Eval("Cidade") %> &middot; <%#: Eval("DataHora", "{0:dd/MM/yyyy HH:mm}") %><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
                 <small><%#: Eval("Observacao") %></small>
-                <asp:LinkButton runat="server" CssClass="link" Text="&#10005;" ToolTip="Cancelar movimentação" aria-label="Cancelar movimentação" CommandArgument='<%# Eval("Id") %>' Visible='<%# !(bool)Eval("Cancelada") %>' OnClientClick="return confirm('Cancelar esta movimentação?');" />
+                <div class="historico-acoes">
+                    <asp:HyperLink runat="server" CssClass="ver-fotos" Text='<%# (int)Eval("QuantidadeFotos") == 1 ? "Ver foto" : "Ver fotos (" + Eval("QuantidadeFotos") + ")" %>' NavigateUrl='<%# Eval("Id", "~/Fotos.aspx?id={0}") %>' Visible='<%# (int)Eval("QuantidadeFotos") > 0 %>' />
+                    <span class="sem-fotos" Visible='<%# (int)Eval("QuantidadeFotos") == 0 %>' runat="server">Sem fotos</span>
+                    <asp:LinkButton runat="server" CssClass="link cancelar-movimentacao" Text="Cancelar" ToolTip="Cancelar movimentação" aria-label="Cancelar movimentação" CommandArgument='<%# Eval("Id") %>' Visible='<%# !(bool)Eval("Cancelada") %>' OnClientClick="return confirm('Cancelar esta movimentação?');" />
+                </div>
             </li>
         </ItemTemplate>
         <FooterTemplate></ul></FooterTemplate>

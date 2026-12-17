@@ -80,6 +80,15 @@ input, select, .botao {
     color: #c5ced6
 }
 
+.atual .localCidade {
+    display: inline;
+    margin-left: 8px;
+    color: #fff;
+    font-size: 1.2rem;
+    text-transform: none;
+    letter-spacing: normal
+}
+
 .atual {
     margin-top: 20px;
     padding: 16px;
@@ -131,71 +140,130 @@ li {
     margin: 0
 }
 
-.historico li {
-    position: relative;
-    background: transparent;
-    border-radius: 0;
-    margin: 0;
-    padding: 0 0 22px 32px
-}
+    .historico li {
+        position: relative;
+        background: transparent;
+        border-radius: 0;
+        margin: 0;
+        padding: 0 0 22px 32px
+    }
 
-.historico li::before {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 14px;
-    bottom: -6px;
-    width: 2px;
-    background: #c5ccd2
-}
+        .historico li::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 14px;
+            bottom: -6px;
+            width: 2px;
+            background: #c5ccd2
+        }
 
-.historico li:last-child::before {
-    display: none
-}
+        .historico li:last-child::before {
+            display: none
+        }
 
-.historico li::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 4px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #c5ccd2
-}
+        .historico li::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #c5ccd2
+        }
 
-.historico li.atual-passo::after {
-    background: #d4a000
-}
+        .historico li.atual-passo::after {
+            background: #d4a000
+        }
 
-.historico li b {
-    display: block
-}
+        .historico li b {
+            display: block
+        }
 
-.historico li {
-    padding-right: 44px
-}
-
-.historico a.link {
-    position: absolute;
-    right: 0;
-    top: -8px;
+.historico-acoes {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    min-height: 0;
-    padding: 0;
-    font-size: 1rem;
-    color: var(--suave);
-    text-decoration: none;
-    opacity: .6
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 10px
 }
 
-.historico a.link:hover, .historico a.link:focus-visible {
-    color: #8c1d13;
-    opacity: 1
+.historico a.ver-fotos, .historico a.link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: .95rem;
+    font-weight: 700
+}
+
+.historico a.ver-fotos {
+    background: var(--asfalto);
+    color: #fff
+}
+
+.historico .sem-fotos {
+    color: var(--suave);
+    font-size: .85rem
+}
+
+.historico a.cancelar-movimentacao {
+    margin-left: auto;
+    border: 1px solid #d5b7b4;
+    background: #fff;
+    color: #8c1d13
+}
+
+.historico a.ver-fotos:hover, .historico a.ver-fotos:focus-visible {
+    background: #34495a
+}
+
+.historico a.cancelar-movimentacao:hover, .historico a.cancelar-movimentacao:focus-visible {
+    background: #fff1f0
+}
+
+.historico-acoes a:focus-visible {
+    outline: 3px solid #70a5d0;
+    outline-offset: 2px
+}
+
+.galeria-movimentacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    margin: 20px 0
+}
+
+    .galeria-movimentacao figure {
+        margin: 0;
+        padding: 10px;
+        border-radius: 8px;
+        background: var(--papel);
+        box-shadow: 0 1px 3px rgba(34,48,60,.12)
+    }
+
+    .galeria-movimentacao img {
+        display: block;
+        width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+        border-radius: 4px
+    }
+
+    .galeria-movimentacao figcaption {
+        padding-top: 8px;
+        color: var(--suave);
+        font-size: .9rem
+    }
+
+.resumo-fotos {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--papel)
 }
 
 .total {
@@ -209,20 +277,28 @@ li {
     box-shadow: 0 1px 2px rgba(34,48,60,.08)
 }
 
-.veiculos li a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 56px;
-    padding: 10px 14px;
-    text-decoration: none
-}
+    .veiculos li a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 56px;
+        padding: 10px 14px;
+        text-decoration: none
+    }
 
 .veiculos .rotulo {
     display: block;
     color: var(--suave);
     text-transform: uppercase;
     letter-spacing: .08em
+}
+
+.veiculos .ocorrencia {
+    flex: 1;
+    margin: 0 14px;
+    color: #333;
+    text-align: left;
+    overflow-wrap: anywhere
 }
 
 .veiculos .seta {
@@ -237,9 +313,9 @@ li {
     box-shadow: 0 1px 2px rgba(34,48,60,.08)
 }
 
-.locais li a {
-    padding: 0
-}
+    .locais li a {
+        padding: 0
+    }
 
 .locais .local-info {
     flex: 1;
@@ -268,9 +344,9 @@ li {
     opacity: .6
 }
 
-.locais .local-editar:hover, .locais .local-editar:focus-visible {
-    opacity: 1
-}
+    .locais .local-editar:hover, .locais .local-editar:focus-visible {
+        opacity: 1
+    }
 
 .abas {
     display: flex;
@@ -278,22 +354,22 @@ li {
     margin-bottom: 16px
 }
 
-.abas a {
-    flex: 1;
-    text-align: center;
-    padding: 10px 6px;
-    border-radius: 8px;
-    background: var(--papel);
-    color: var(--texto);
-    text-decoration: none;
-    font-size: .9rem
-}
+    .abas a {
+        flex: 1;
+        text-align: center;
+        padding: 10px 6px;
+        border-radius: 8px;
+        background: var(--papel);
+        color: var(--texto);
+        text-decoration: none;
+        font-size: .9rem
+    }
 
-.abas a.ativa {
-    background: var(--asfalto);
-    color: #fff;
-    font-weight: 700
-}
+        .abas a.ativa {
+            background: var(--asfalto);
+            color: #fff;
+            font-weight: 700
+        }
 
 .relatorio-local {
     background: var(--papel);
@@ -303,31 +379,31 @@ li {
     box-shadow: 0 1px 2px rgba(34,48,60,.08)
 }
 
-.relatorio-local header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between
-}
+    .relatorio-local header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between
+    }
 
-.relatorio-local small {
-    display: block;
-    color: var(--suave)
-}
+    .relatorio-local small {
+        display: block;
+        color: var(--suave)
+    }
 
-.relatorio-local .qtd {
-    font-size: 1.8rem;
-    line-height: 1
-}
+    .relatorio-local .qtd {
+        font-size: 1.8rem;
+        line-height: 1
+    }
 
-.relatorio-local ul {
-    margin: 10px 0 0
-}
+    .relatorio-local ul {
+        margin: 10px 0 0
+    }
 
-.relatorio-local li {
-    background: var(--fundo);
-    margin-bottom: 6px;
-    padding: 6px 12px
-}
+    .relatorio-local li {
+        background: var(--fundo);
+        margin-bottom: 6px;
+        padding: 6px 12px
+    }
 
 .observacao {
     font-style: italic
@@ -350,9 +426,9 @@ li {
     cursor: pointer
 }
 
-.imprimir:hover, .imprimir:focus-visible {
-    filter: brightness(.95)
-}
+    .imprimir:hover, .imprimir:focus-visible {
+        filter: brightness(.95)
+    }
 
 @media print {
     .usuario-autenticado, nav, .abas, .imprimir, .botao-sair, #pnlVeiculoForm, input, label, .no-print {
@@ -404,9 +480,9 @@ a.link {
     font-size: .9rem
 }
 
-.usuario-autenticado strong {
-    color: var(--texto)
-}
+    .usuario-autenticado strong {
+        color: var(--texto)
+    }
 
 input[type=submit].botao-sair {
     width: auto;

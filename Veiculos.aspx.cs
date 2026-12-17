@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Linq;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 using Dapper;
 using Inventario.Models;
 
@@ -16,8 +15,8 @@ namespace Inventario
             using (var db = Db.Abrir())
             {
                 litNome.Text = db.Query<string>("SELECT Nome FROM INV_Local WHERE Id = @id", new { id }).FirstOrDefault();
-                var lista = db.Query<string>(
-                    "SELECT v.Chassi FROM INV_vwLocalAtual a JOIN INV_Veiculo v ON v.Id = a.VeiculoId WHERE a.LocalId = @id ORDER BY v.Chassi",
+                var lista = db.Query<LocalVeiculo>(
+                    "SELECT v.Chassi, ISNULL(v.Observacao, '') AS Observacao FROM INV_vwLocalAtual a JOIN INV_Veiculo v ON v.Id = a.VeiculoId WHERE a.LocalId = @id ORDER BY v.Chassi",
                     new { id }).ToList();
                 litTotal.Text = "<p class=\"total\">Veículos neste local: <b>" + lista.Count + "</b></p>";
                 rptVeiculos.DataSource = lista;

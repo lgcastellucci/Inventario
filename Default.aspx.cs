@@ -41,7 +41,8 @@ namespace Inventario
             using (var db = Db.Abrir())
             {
                 var lista = db.Query<Passagem>(
-                    @"SELECT m.Id, l.Nome, l.Cidade, m.DataHora, m.Observacao, m.Cancelada
+                    @"SELECT m.Id, l.Nome, l.Cidade, m.DataHora, m.Observacao, m.Cancelada,
+                             (SELECT COUNT(1) FROM INV_Movimentacao_Imagens i WHERE i.MovimentacaoId = m.Id) AS QuantidadeFotos
                       FROM INV_Movimentacao m
                       JOIN INV_Veiculo v ON v.Id = m.VeiculoId
                       JOIN INV_Local l ON l.Id = m.LocalId
@@ -49,10 +50,26 @@ namespace Inventario
 
                 var atual = lista.FirstOrDefault(p => !p.Cancelada);
                 IdAtual = atual == null ? 0 : atual.Id;
-                litAtual.Text = atual == null
-                    ? "<p>Nenhuma movimentação para este chassi.</p>"
-                    : string.Format("<section class='atual'><small>Chassi {2}</small><strong>{0}</strong><span>desde {1:dd/MM/yyyy 'às' HH:mm}</span></section>",
-                        Server.HtmlEncode(atual.Nome), atual.DataHora, Server.HtmlEncode(chassi));
+
+                var veiculo = db.Query<Veiculo>(
+                    @"SELECT Id, Chassi, Observacao
+                      FROM INV_Veiculo
+                      WHERE Chassi = @chassi", new { chassi }).FirstOrDefault();
+
+                if (atual == null)
+                {
+                    litAtual.Text = "<p>Nenhuma movimentação para este chassi.</p>";
+                }
+                else
+                {
+                    litAtual.Text = "";
+                    litAtual.Text = litAtual.Text + "<section class='atual'>";
+                    litAtual.Text = litAtual.Text + "<small>Chassi " + Server.HtmlEncode(veiculo.Chassi) + "</small>";
+                    litAtual.Text = litAtual.Text + "<small class='resumo-mov observacao'>" + Server.HtmlEncode(veiculo.Observacao) + "</small>";
+                    litAtual.Text = litAtual.Text + "<strong>Está em: <small class='localCidade'>" + Server.HtmlEncode(atual.Nome) + " - " + Server.HtmlEncode(atual.Cidade) + "</small></strong>";
+                    litAtual.Text = litAtual.Text + "<span>desde " + atual.DataHora.ToString("dd/MM/yyyy 'às' HH:mm") + "</span>";
+                    litAtual.Text = litAtual.Text + "</section>";
+                }
 
                 lnkMovimentar.NavigateUrl = "~/Movimentar.aspx?chassi=" + Uri.EscapeDataString(chassi);
                 lnkMovimentar.Visible = true;

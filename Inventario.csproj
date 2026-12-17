@@ -55,6 +55,11 @@
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Fotos.aspx.cs">
+      <DependentUpon>Fotos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Fotos.aspx.designer.cs" />
     <Compile Include="Movimentar.aspx.cs">
       <DependentUpon>Movimentar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -99,6 +104,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Default.aspx" />
+    <Content Include="Fotos.aspx" />
     <Content Include="Manual_do_Usuario.html" />
     <Content Include="Movimentar.aspx" />
     <Content Include="Locais.aspx" />

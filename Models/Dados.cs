@@ -37,6 +37,13 @@ namespace Inventario.Models
         }
     }
 
+    public class Veiculo
+    {
+        public int Id { get; set; }
+        public string Chassi { get; set; }
+        public string Observacao { get; set; }
+    }
+
     public class Local
     {
         public int Id { get; set; }
@@ -50,6 +57,7 @@ namespace Inventario.Models
     {
         public int LocalId { get; set; }
         public string Chassi { get; set; }
+        public string Observacao { get; set; }
     }
 
     public class LocalRelatorio
@@ -67,5 +75,6 @@ namespace Inventario.Models
         public DateTime DataHora { get; set; }
         public string Observacao { get; set; }
         public bool Cancelada { get; set; }
+        public int QuantidadeFotos { get; set; }
     }
 }
