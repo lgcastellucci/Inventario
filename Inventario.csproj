@@ -99,6 +99,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Default.aspx" />
+    <Content Include="Manual_do_Usuario.html" />
     <Content Include="Movimentar.aspx" />
     <Content Include="Locais.aspx" />
     <Content Include="Relatorios.aspx" />

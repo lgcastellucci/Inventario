@@ -2,6 +2,7 @@
 
 <asp:Content ContentPlaceHolderID="Conteudo" runat="server">
     <h1>Relatórios</h1>
+    <button type="button" class="imprimir" onclick="window.print()"><span aria-hidden="true">&#128424;</span> Imprimir relat&oacute;rio</button>
     <div class="abas">
         <a id="abaLocais" runat="server" href="Relatorios.aspx?tipo=locais">Veículos por local</a>
         <a id="abaVeiculo" runat="server" href="Relatorios.aspx?tipo=veiculo">Movimentações do veículo</a>
@@ -22,7 +23,7 @@
                     <asp:Repeater runat="server" DataSource='<%# Eval("Veiculos") %>'>
                         <HeaderTemplate><ul></HeaderTemplate>
                         <ItemTemplate>
-                            <li><a class="chassi" href='Relatorios.aspx?tipo=veiculo&chassi=<%# Uri.EscapeDataString((string)Container.DataItem) %>'><%#: Container.DataItem %></a></li>
+                            <li class="chassi"><%#: Container.DataItem %></li>
                         </ItemTemplate>
                         <FooterTemplate></ul></FooterTemplate>
                     </asp:Repeater>
