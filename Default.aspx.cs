@@ -9,6 +9,8 @@ namespace Inventario
 {
     public partial class Default : Page
     {
+        protected int IdAtual { get; private set; }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -46,14 +48,18 @@ namespace Inventario
                       WHERE v.Chassi = @chassi ORDER BY m.DataHora DESC, m.Id DESC", new { chassi }).ToList();
 
                 var atual = lista.FirstOrDefault(p => !p.Cancelada);
+                IdAtual = atual == null ? 0 : atual.Id;
                 litAtual.Text = atual == null
                     ? "<p>Nenhuma movimentação para este chassi.</p>"
-                    : string.Format("<section class='atual'><span>{0} está em</span><strong>{1}</strong><span>{2}, desde {3:dd/MM/yyyy HH:mm}</span></section>",
-                        Server.HtmlEncode(chassi), Server.HtmlEncode(atual.Nome), Server.HtmlEncode(atual.Cidade), atual.DataHora);
+                    : string.Format("<section class='atual'><small>Chassi {2}</small><strong>{0}</strong><span>desde {1:dd/MM/yyyy 'às' HH:mm}</span></section>",
+                        Server.HtmlEncode(atual.Nome), atual.DataHora, Server.HtmlEncode(chassi));
 
                 lnkMovimentar.NavigateUrl = "~/Movimentar.aspx?chassi=" + Uri.EscapeDataString(chassi);
                 lnkMovimentar.Visible = true;
-                rptHistorico.Visible = lista.Count > 0;
+
+                var encontrado = lista.Count > 0;
+                pnlPesquisa.Visible = !encontrado;
+                rptHistorico.Visible = encontrado;
                 rptHistorico.DataSource = lista;
                 rptHistorico.DataBind();
             }
