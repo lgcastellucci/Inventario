@@ -14,20 +14,37 @@ namespace Inventario
             get { int id; int.TryParse(Request.QueryString["id"], out id); return id; }
         }
 
+        private bool Formulario
+        {
+            get { return Id > 0 || Request.QueryString["novo"] == "1"; }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            pnlLista.Visible = !Formulario;
+            pnlCadastro.Visible = Formulario;
+            litTitulo.Text = Id > 0 ? "Editar local" : "Novo local";
             if (IsPostBack) return;
             using (var db = Db.Abrir())
             {
+                if (Formulario)
+                {
+                    var local = Id == 0 ? null : db.Query<Local>("SELECT * FROM INV_Local WHERE Id = @Id", new { Id }).FirstOrDefault();
+                    if (Id > 0 && local == null)
+                    {
+                        Response.Redirect("~/Locais.aspx");
+                        return;
+                    }
+                    if (local != null)
+                    {
+                        txtNome.Text = local.Nome;
+                        txtCidade.Text = local.Cidade;
+                        chkAtivo.Checked = local.Ativo;
+                    }
+                    return;
+                }
                 var lista = db.Query<Local>(@"SELECT l.*, (SELECT COUNT(*) FROM INV_vwLocalAtual a WHERE a.LocalId = l.Id) AS Veiculos
                                               FROM INV_Local l ORDER BY l.Ativo DESC, l.Nome").ToList();
-                var local = lista.FirstOrDefault(l => l.Id == Id);
-                if (local != null)
-                {
-                    txtNome.Text = local.Nome;
-                    txtCidade.Text = local.Cidade;
-                    chkAtivo.Checked = local.Ativo;
-                }
                 rptLocais.DataSource = lista;
                 rptLocais.DataBind();
             }

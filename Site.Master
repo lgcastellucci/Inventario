@@ -24,9 +24,9 @@
     <% if (Request.IsAuthenticated)
         { %>
     <nav>
-        <a href="Default.aspx">Pesquisar</a>
-        <a href="Movimentar.aspx">Movimentar</a>
+        <a href="Default.aspx">Veículos</a>
         <a href="Locais.aspx">Locais</a>
+        <a href="Locais.aspx">Relatórios</a>
     </nav>
     <% } %>
 </body>
