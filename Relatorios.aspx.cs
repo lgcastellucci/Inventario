@@ -77,13 +77,15 @@ namespace Inventario
                     return;
                 }
 
+                var obsVeiculo = db.Query<string>("SELECT Observacao FROM INV_Veiculo WHERE Chassi = @chassi", new { chassi }).FirstOrDefault();
                 var atual = lista.FirstOrDefault(p => !p.Cancelada);
                 var validas = lista.Count(p => !p.Cancelada);
                 litResumo.Text = string.Format(
-                    "<section class='atual'><small>Chassi</small><strong>{0}</strong><span>{1}</span><small class='resumo-mov'>{2} movimentações ({3} canceladas)</small></section>",
+                    "<section class='atual'><small>Chassi</small><strong>{0}</strong>{4}<span>{1}</span><small class='resumo-mov'>{2} movimentações ({3} canceladas)</small></section>",
                     Server.HtmlEncode(chassi),
                     atual == null ? "Sem local atual" : "Local atual: " + Server.HtmlEncode(atual.Nome),
-                    validas, lista.Count - validas);
+                    validas, lista.Count - validas,
+                    string.IsNullOrWhiteSpace(obsVeiculo) ? "" : "<small class='resumo-mov observacao'>Observação do veículo: " + Server.HtmlEncode(obsVeiculo) + "</small>");
                 rptMovimentos.DataSource = lista;
                 rptMovimentos.DataBind();
             }

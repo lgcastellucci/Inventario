@@ -17,7 +17,18 @@ namespace Inventario
             {
                 ddlLocal.DataSource = db.Query<Local>("SELECT * FROM INV_Local WHERE Ativo = 1 ORDER BY Nome").ToList();
                 ddlLocal.DataBind();
+                CarregarObservacaoVeiculo(db);
             }
+        }
+
+        private void CarregarObservacaoVeiculo(IDbConnection db, IDbTransaction tx = null)
+        {
+            var chassi = Db.Chassi(txtChassi.Text);
+            var obs = chassi == "" ? null : db.Query<string>("SELECT ISNULL(Observacao, '') FROM INV_Veiculo WHERE Chassi = @chassi", new { chassi }, tx).ToList();
+            var existe = obs != null && obs.Count > 0;
+            txtObservacaoVeiculo.Enabled = !existe;
+            txtChassi.Enabled = !existe;
+            if (existe) txtObservacaoVeiculo.Text = obs[0];
         }
 
         protected void Salvar(object sender, EventArgs e)
@@ -34,6 +45,7 @@ namespace Inventario
             using (var tx = db.BeginTransaction(IsolationLevel.Serializable))
             {
                 var id = db.Query<int?>("SELECT Id FROM INV_Veiculo WHERE Chassi = @chassi", new { chassi }, tx).FirstOrDefault();
+                CarregarObservacaoVeiculo(db, tx);
                 if (id == null)
                 {
                     if (!chkCadastrar.Checked)
@@ -42,7 +54,7 @@ namespace Inventario
                         Erro("Chassi não cadastrado. Confira o número e marque a opção para cadastrar.");
                         return;
                     }
-                    id = db.ExecuteScalar<int>("INSERT INV_Veiculo (Chassi) VALUES (@chassi); SELECT CAST(SCOPE_IDENTITY() AS INT)", new { chassi }, tx);
+                    id = db.ExecuteScalar<int>("INSERT INV_Veiculo (Chassi, Observacao) VALUES (@chassi, @obs); SELECT CAST(SCOPE_IDENTITY() AS INT)", new { chassi, obs = txtObservacaoVeiculo.Text.Trim() }, tx);
                 }
                 var atual = db.Query<int?>("SELECT LocalId FROM INV_vwLocalAtual WHERE VeiculoId = @id", new { id }, tx).FirstOrDefault();
                 if (atual == localId)

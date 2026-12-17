@@ -5,6 +5,8 @@
     <asp:Literal ID="litErro" runat="server" EnableViewState="false" />
     <label for="txtChassi">Chassi</label>
     <asp:TextBox ID="txtChassi" runat="server" CssClass="chassi" MaxLength="30" autocapitalize="characters" autocomplete="off" />
+    <label for="txtObservacaoVeiculo">Observação do chassi/veículo (opcional)</label>
+    <asp:TextBox ID="txtObservacaoVeiculo" runat="server" MaxLength="200" />
     <label for="ddlLocal">Foi para</label>
     <asp:DropDownList ID="ddlLocal" runat="server" AppendDataBoundItems="true" DataTextField="Nome" DataValueField="Id">
         <asp:ListItem Value="0" Text="Escolha o local" />
