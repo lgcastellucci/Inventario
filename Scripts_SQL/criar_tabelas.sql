@@ -42,6 +42,15 @@ CREATE TABLE INV_Movimentacao (
 );
 
 CREATE INDEX IX_INV_Movimentacao ON INV_Movimentacao (VeiculoId, DataHora DESC, Id DESC);
+
+CREATE TABLE INV_Movimentacao_Imagens (
+  Id INT IDENTITY PRIMARY KEY,
+  MovimentacaoId INT NOT NULL REFERENCES INV_Movimentacao(Id),
+  ContentType VARCHAR(50) NOT NULL,
+  ImagemBase64 VARCHAR(MAX) NOT NULL
+);
+
+CREATE INDEX IX_INV_Movimentacao_Imagens ON INV_Movimentacao_Imagens (MovimentacaoId);
 GO
 
 CREATE VIEW INV_vwLocalAtual AS
