@@ -6,6 +6,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Inventário de automóveis</title>
+    <meta name="theme-color" content="#22303c" />
+    <link rel="manifest" href="Content/manifest.json" />
+    <link rel="apple-touch-icon" href="Content/icon-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Inventário" />
     <link rel="stylesheet" href="Content/site.css" />
 </head>
 <body>
@@ -29,5 +35,62 @@
         <a href="Relatorios.aspx">Relatórios</a>
     </nav>
     <% } %>
+    <script>
+        (function () {
+            // Chassi: cursor pronto para digitar e sem espaços ou quebras de linha ao colar
+            var chassi = document.querySelector('input.chassi');
+            if (chassi) {
+                if (!chassi.disabled && !chassi.value) chassi.focus();
+                chassi.addEventListener('input', function () {
+                    var v = chassi.value.replace(/\s+/g, '');
+                    if (v !== chassi.value) chassi.value = v;
+                });
+            }
+
+            // Evita toque duplo: o botão avisa que está enviando e ignora o segundo envio
+            var enviando = false, botao = null, texto = '';
+            Array.prototype.forEach.call(document.forms, function (f) {
+                f.addEventListener('submit', function (e) {
+                    if (enviando) { e.preventDefault(); return; }
+                    enviando = true;
+                    var b = e.submitter;
+                    if (b && b.type === 'submit' && !b.disabled) {
+                        botao = b; texto = b.value;
+                        b.value = b.getAttribute('data-ocupado') || 'Aguarde...';
+                        b.classList.add('ocupado');
+                    }
+                });
+            });
+            window.addEventListener('pageshow', function () {
+                enviando = false;
+                if (botao) { botao.value = texto; botao.classList.remove('ocupado'); botao = null; }
+            });
+
+            // Aviso de sucesso: some sozinho e sai do endereço (para não reaparecer ao atualizar)
+            var aviso = document.querySelector('.aviso-ok');
+            if (aviso) {
+                setTimeout(function () { aviso.classList.add('some'); }, 3000);
+                setTimeout(function () { aviso.style.display = 'none'; }, 3500);
+                if (window.history.replaceState) {
+                    window.history.replaceState(null, '', location.href.replace(/([?&])ok=1&?/, '$1').replace(/[?&]$/, ''));
+                }
+            }
+
+            // Toque na miniatura amplia a foto; toque na tela escura fecha
+            document.addEventListener('click', function (e) {
+                var img = e.target.closest ? e.target.closest('img[data-ampliar]') : null;
+                if (!img) return;
+                var fundo = document.createElement('div');
+                fundo.className = 'ampliar';
+                var grande = new Image(); grande.src = img.src; grande.alt = img.alt;
+                fundo.appendChild(grande);
+                function fechar() { document.body.removeChild(fundo); document.removeEventListener('keydown', tecla); }
+                function tecla(k) { if (k.key === 'Escape') fechar(); }
+                fundo.onclick = fechar;
+                document.addEventListener('keydown', tecla);
+                document.body.appendChild(fundo);
+            });
+        })();
+    </script>
 </body>
 </html>

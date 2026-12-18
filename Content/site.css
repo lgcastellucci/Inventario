@@ -1,4 +1,5 @@
-﻿:root {
+﻿
+:root {
     --asfalto: #22303c;
     --fundo: #eef1f3;
     --papel: #fff;
@@ -44,6 +45,7 @@ input, select, .botao {
     width: 100%;
     min-height: 48px;
     font: inherit;
+    font-size: max(1rem, 16px);
     border-radius: 8px;
     border: 1px solid #aab4bd;
     padding: 10px;
@@ -486,12 +488,15 @@ a.link {
 
 input[type=submit].botao-sair {
     width: auto;
-    min-height: 40px;
+    min-height: 44px;
     margin: 0;
-    padding: 8px 12px;
+    padding: 8px 14px;
     background: transparent;
     border: 1px solid var(--suave);
-    color: var(--texto);
+    border-radius: 8px;
+    color: var(--suave);
+    font-size: .9rem;
+    font-weight: 400;
     cursor: pointer
 }
 
@@ -515,4 +520,125 @@ nav {
 :focus-visible {
     outline: 3px solid #1769aa;
     outline-offset: 2px
+}
+
+/* ---- Ajustes de usabilidade no celular ---- */
+.abas a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.historico li:not(.atual-passo) b {
+    font-weight: 600;
+    color: var(--suave)
+}
+
+.historico .data-abs {
+    opacity: .8
+}
+
+input[type=submit].fixo {
+    position: sticky;
+    bottom: 68px;
+    z-index: 5;
+    box-shadow: 0 -12px 12px -4px var(--fundo)
+}
+
+input[type=submit].ocupado, input[type=submit]:disabled {
+    opacity: .65;
+    cursor: wait
+}
+
+.aviso-ok {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #e3f4e1;
+    color: #1d5a1a;
+    font-weight: 600;
+    transition: opacity .4s
+}
+
+    .aviso-ok.some {
+        opacity: 0
+    }
+
+.botoes-foto {
+    display: flex;
+    gap: 8px
+}
+
+    .botoes-foto .botao {
+        flex: 1;
+        margin-top: 8px
+    }
+
+.rotulo-fotos small {
+    display: inline;
+    margin-left: 6px;
+    color: var(--suave);
+    font-weight: 400
+}
+
+.fotos-prev {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px
+}
+
+    .fotos-prev .foto {
+        position: relative
+    }
+
+    .fotos-prev img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 8px
+    }
+
+    .fotos-prev .remover {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 44px;
+        height: 44px;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: radial-gradient(circle, rgba(0,0,0,.65) 13px, transparent 14px);
+        color: #fff;
+        font-size: 1rem
+    }
+
+[data-ampliar] {
+    cursor: zoom-in
+}
+
+.ampliar {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.92);
+    cursor: zoom-out
+}
+
+    .ampliar img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    .aviso-ok {
+        transition: none
+    }
 }

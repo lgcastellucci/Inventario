@@ -39,9 +39,14 @@ namespace Inventario
         {
             var chassi = Db.Chassi(txtChassi.Text);
             var localId = int.Parse(ddlLocal.SelectedValue);
-            if (chassi == "" || chassi.Length > 30 || localId == 0)
+            if (chassi == "" || chassi.Length > 30)
             {
                 Erro("Informe o chassi (até 30 caracteres) e o local.");
+                return;
+            }
+            if (localId == 0)
+            {
+                Erro("Informe o local.");
                 return;
             }
 
@@ -92,7 +97,7 @@ namespace Inventario
                 }
                 tx.Commit();
             }
-            Response.Redirect("~/Default.aspx?chassi=" + Uri.EscapeDataString(chassi));
+            Response.Redirect("~/Default.aspx?ok=1&chassi=" + Uri.EscapeDataString(chassi));
         }
 
         // As fotos chegam do navegador já reduzidas, em base64 (data URI), separadas por "|".

@@ -31,7 +31,7 @@ namespace Inventario
             {
                 db.Execute("UPDATE INV_Movimentacao SET Cancelada = 1 WHERE Id = @id", new { id = Convert.ToInt32(e.CommandArgument) });
             }
-            Response.Redirect(Request.RawUrl);
+            Response.Redirect("~/Default.aspx?chassi=" + Uri.EscapeDataString(Db.Chassi(Request.QueryString["chassi"])));
         }
 
         private void Carregar()
@@ -63,6 +63,10 @@ namespace Inventario
                 else
                 {
                     litAtual.Text = "";
+                    if (Request.QueryString["ok"] == "1")
+                    {
+                        litAtual.Text = "<p class='aviso-ok' role='status'>Movido para " + Server.HtmlEncode(atual.Nome) + " - " + Server.HtmlEncode(atual.Cidade) + "</p>";
+                    }
                     litAtual.Text = litAtual.Text + "<section class='atual'>";
                     litAtual.Text = litAtual.Text + "<small>Chassi " + Server.HtmlEncode(veiculo.Chassi) + "</small>";
                     litAtual.Text = litAtual.Text + "<small class='resumo-mov observacao'>" + Server.HtmlEncode(veiculo.Observacao) + "</small>";

@@ -13,9 +13,11 @@
     </asp:DropDownList>
     <label for="txtObservacao">Observação (opcional)</label>
     <asp:TextBox ID="txtObservacao" runat="server" MaxLength="200" />
-    <label>Fotos (opcional, até 5)</label>
-    <button type="button" id="btnCamera" class="botao">Tirar foto</button>
-    <button type="button" id="btnGaleria" class="botao">Escolher da galeria</button>
+    <label class="rotulo-fotos">Fotos (opcional) <small id="fotosQtd">0/5</small></label>
+    <div class="botoes-foto">
+        <button type="button" id="btnCamera" class="botao">Tirar foto</button>
+        <button type="button" id="btnGaleria" class="botao">Galeria</button>
+    </div>
     <input type="file" id="inputCamera" accept="image/*" capture="environment" hidden />
     <input type="file" id="inputGaleria" accept="image/*" multiple hidden />
     <div id="fotosMsg" class="erro" role="alert" hidden></div>
@@ -24,34 +26,8 @@
     <asp:Panel ID="pnlCadastrar" runat="server" Visible="false">
         <asp:CheckBox ID="chkCadastrar" runat="server" CssClass="marcar" Text="Cadastrar este chassi" />
     </asp:Panel>
-    <asp:Button ID="btnSalvar" runat="server" Text="Salvar movimentação" OnClick="Salvar" />
+    <asp:Button ID="btnSalvar" runat="server" Text="Salvar movimentação" CssClass="fixo" data-ocupado="Salvando..." OnClick="Salvar" />
 
-    <style>
-        .fotos-prev {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px
-        }
-
-            .fotos-prev .foto {
-                width: calc(50% - 4px)
-            }
-
-            .fotos-prev img {
-                width: 100%;
-                height: 140px;
-                object-fit: cover;
-                border-radius: 8px;
-                display: block
-            }
-
-            .fotos-prev button {
-                width: 100%;
-                min-height: 40px;
-                margin-top: 4px
-            }
-    </style>
     <script>
         (function () {
             var MAX = 5, LADO = 1600;
@@ -59,6 +35,7 @@
             var prev = document.getElementById('fotosPrev');
             var msg = document.getElementById('fotosMsg');
             var salvar = document.getElementById('btnSalvar');
+            var qtd = document.getElementById('fotosQtd');
             var fotos = hf.value ? hf.value.split('|').filter(Boolean) : [];
             var pendentes = 0;
 
@@ -67,10 +44,11 @@
                 hf.value = fotos.join('|');
                 salvar.disabled = pendentes > 0;
                 prev.innerHTML = '';
+                qtd.textContent = fotos.length + '/' + MAX;
                 fotos.forEach(function (d, i) {
                     var box = document.createElement('div'); box.className = 'foto';
-                    var img = new Image(); img.src = d; img.alt = 'Foto ' + (i + 1);
-                    var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'botao'; rm.textContent = 'Remover';
+                    var img = new Image(); img.src = d; img.alt = 'Foto ' + (i + 1); img.setAttribute('data-ampliar', '');
+                    var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'remover'; rm.textContent = '\u2715'; rm.setAttribute('aria-label', 'Remover foto ' + (i + 1));
                     rm.onclick = function () { fotos.splice(i, 1); aviso(''); atualizar(); };
                     box.appendChild(img); box.appendChild(rm); prev.appendChild(box);
                 });

@@ -113,6 +113,10 @@
     <Content Include="Entrar.aspx" />
     <Content Include="Site.Master" />
     <Content Include="Content\site.css" />
+    <Content Include="Content\manifest.json" />
+    <Content Include="Content\icon-180.png" />
+    <Content Include="Content\icon-192.png" />
+    <Content Include="Content\icon-512.png" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="packages.config" />

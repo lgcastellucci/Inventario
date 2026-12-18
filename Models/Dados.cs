@@ -31,6 +31,20 @@ namespace Inventario.Models
             return new string(letras.ToArray()).Normalize(NormalizationForm.FormC).ToLowerInvariant();
         }
 
+        // "há 2 dias", "há 3 h", "agora"...
+        public static string HaQuanto(DateTime data)
+        {
+            var d = Agora() - data;
+            if (d.TotalMinutes < 1) return "agora";
+            if (d.TotalMinutes < 60) return "há " + (int)d.TotalMinutes + " min";
+            if (d.TotalHours < 24) return "há " + (int)d.TotalHours + " h";
+            if (d.TotalDays < 2) return "ontem";
+            if (d.TotalDays < 30) return "há " + (int)d.TotalDays + " dias";
+            if (d.TotalDays < 365) { var m = (int)(d.TotalDays / 30); return "há " + m + (m == 1 ? " mês" : " meses"); }
+            var a = (int)(d.TotalDays / 365);
+            return "há " + a + (a == 1 ? " ano" : " anos");
+        }
+
         public static DateTime Agora()
         {
             return TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "E. South America Standard Time");

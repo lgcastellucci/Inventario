@@ -18,7 +18,7 @@
         <ItemTemplate>
             <li class='<%# (bool)Eval("Cancelada") ? "cancelada" : "" %><%# (int)Eval("Id") == IdAtual ? " atual-passo" : "" %>'>
                 <b><%#: Eval("Nome") %></b>
-                <small><%#: Eval("Cidade") %> &middot; <%#: Eval("DataHora", "{0:dd/MM/yyyy HH:mm}") %><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
+                <small><%#: Eval("Cidade") %> &middot; <%#: Inventario.Models.Db.HaQuanto((DateTime)Eval("DataHora")) %> &middot; <span class="data-abs"><%#: Eval("DataHora", "{0:dd/MM/yyyy HH:mm}") %></span><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
                 <small><%#: Eval("Observacao") %></small>
                 <div class="historico-acoes">
                     <asp:HyperLink runat="server" CssClass="ver-fotos" Text='<%# (int)Eval("QuantidadeFotos") == 1 ? "Ver foto" : "Ver fotos (" + Eval("QuantidadeFotos") + ")" %>' NavigateUrl='<%# Eval("Id", "~/Fotos.aspx?id={0}") %>' Visible='<%# (int)Eval("QuantidadeFotos") > 0 %>' />

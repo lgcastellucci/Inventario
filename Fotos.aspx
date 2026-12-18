@@ -8,7 +8,7 @@
         <HeaderTemplate><div class="galeria-movimentacao"></HeaderTemplate>
         <ItemTemplate>
             <figure>
-                <img src="<%#: Eval("Url") %>" alt="<%#: Eval("Descricao") %>" />
+                <img data-ampliar src="<%#: Eval("Url") %>" alt="<%#: Eval("Descricao") %>" />
                 <figcaption><%#: Eval("Descricao") %></figcaption>
             </figure>
         </ItemTemplate>
