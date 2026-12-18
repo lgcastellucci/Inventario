@@ -25,15 +25,6 @@ namespace Inventario
             Response.Redirect("~/Default.aspx?chassi=" + Uri.EscapeDataString(Db.Chassi(txtChassi.Text)));
         }
 
-        protected void Cancelar(object source, RepeaterCommandEventArgs e)
-        {
-            using (var db = Db.Abrir())
-            {
-                db.Execute("UPDATE INV_Movimentacao SET Cancelada = 1 WHERE Id = @id", new { id = Convert.ToInt32(e.CommandArgument) });
-            }
-            Response.Redirect("~/Default.aspx?chassi=" + Uri.EscapeDataString(Db.Chassi(Request.QueryString["chassi"])));
-        }
-
         private void Carregar()
         {
             var chassi = Db.Chassi(Request.QueryString["chassi"]);
@@ -67,12 +58,7 @@ namespace Inventario
                     {
                         litAtual.Text = "<p class='aviso-ok' role='status'>Movido para " + Server.HtmlEncode(atual.Nome) + " - " + Server.HtmlEncode(atual.Cidade) + "</p>";
                     }
-                    litAtual.Text = litAtual.Text + "<section class='atual'>";
-                    litAtual.Text = litAtual.Text + "<small>Chassi " + Server.HtmlEncode(veiculo.Chassi) + "</small>";
-                    litAtual.Text = litAtual.Text + "<small class='resumo-mov observacao'>" + Server.HtmlEncode(veiculo.Observacao) + "</small>";
-                    litAtual.Text = litAtual.Text + "<strong>Está em: <small class='localCidade'>" + Server.HtmlEncode(atual.Nome) + " - " + Server.HtmlEncode(atual.Cidade) + "</small></strong>";
-                    litAtual.Text = litAtual.Text + "<span>desde " + atual.DataHora.ToString("dd/MM/yyyy 'às' HH:mm") + "</span>";
-                    litAtual.Text = litAtual.Text + "</section>";
+                    litAtual.Text += Cartao.Veiculo(veiculo.Chassi, veiculo.Observacao, atual.Nome, atual.Cidade, atual.DataHora);
                 }
 
                 lnkMovimentar.NavigateUrl = "~/Movimentar.aspx?chassi=" + Uri.EscapeDataString(chassi);

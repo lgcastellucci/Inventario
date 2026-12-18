@@ -51,6 +51,23 @@ namespace Inventario.Models
         }
     }
 
+    public static class Cartao
+    {
+        // Bloco "Chassi / observação / Está em" usado na pesquisa e no detalhe da movimentação
+        public static string Veiculo(string chassi, string observacao, string local, string cidade, DateTime? desde)
+        {
+            Func<string, string> h = System.Net.WebUtility.HtmlEncode;
+            var onde = local == null
+                ? "<strong>Sem movimentação ativa</strong>"
+                : "<strong>Está em: <small class='localCidade'>" + h(local) + " - " + h(cidade) + "</small></strong>"
+                    + "<span>desde " + desde.Value.ToString("dd/MM/yyyy 'às' HH:mm") + "</span>";
+            return "<section class='atual'>"
+                + "<small>Chassi " + h(chassi) + "</small>"
+                + "<small class='resumo-mov observacao'>" + h(observacao) + "</small>"
+                + onde + "</section>";
+        }
+    }
+
     public class Veiculo
     {
         public int Id { get; set; }

@@ -1,11 +1,12 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Fotos.aspx.cs" Inherits="Inventario.Fotos" %>
 
 <asp:Content ContentPlaceHolderID="Conteudo" runat="server">
-    <h1>Fotos da movimentação</h1>
-    <asp:Literal ID="litMovimentacao" runat="server" />
+    <h1>Detalhe da movimentação</h1>
     <asp:Literal ID="litErro" runat="server" />
+    <asp:Literal ID="litVeiculo" runat="server" />
+    <asp:Literal ID="litMovimentacao" runat="server" />
     <asp:Repeater ID="rptFotos" runat="server">
-        <HeaderTemplate><div class="galeria-movimentacao"></HeaderTemplate>
+        <HeaderTemplate><h2>Fotos</h2><div class="galeria-movimentacao"></HeaderTemplate>
         <ItemTemplate>
             <figure>
                 <img data-ampliar src="<%#: Eval("Url") %>" alt="<%#: Eval("Descricao") %>" />
@@ -16,4 +17,5 @@
     </asp:Repeater>
     <asp:Literal ID="litSemFotos" runat="server" />
     <asp:HyperLink ID="lnkVoltar" runat="server" CssClass="botao" Text="Voltar ao histórico" />
+    <asp:Button ID="btnCancelar" runat="server" Text="Cancelar movimentação" CssClass="perigo" Visible="false" CausesValidation="false" data-ocupado="Cancelando..." OnClientClick="return confirm('Cancelar esta movimentação?');" OnClick="Cancelar" />
 </asp:Content>
