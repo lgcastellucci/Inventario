@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Linq;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 using Dapper;
 using Inventario.Models;
 using System.Data.SqlClient;
@@ -45,6 +44,7 @@ namespace Inventario
                 }
                 var lista = db.Query<Local>(@"SELECT l.*, (SELECT COUNT(*) FROM INV_vwLocalAtual a WHERE a.LocalId = l.Id) AS Veiculos
                                               FROM INV_Local l ORDER BY l.Ativo DESC, l.Nome").ToList();
+                litQuantidadeLocais.Text = lista.Count.ToString();
                 rptLocais.DataSource = lista;
                 rptLocais.DataBind();
             }

@@ -18,7 +18,7 @@ namespace Inventario
                 var lista = db.Query<LocalVeiculo>(
                     "SELECT v.Chassi, ISNULL(v.Observacao, '') AS Observacao FROM INV_vwLocalAtual a JOIN INV_Veiculo v ON v.Id = a.VeiculoId WHERE a.LocalId = @id ORDER BY v.Chassi",
                     new { id }).ToList();
-                litTotal.Text = "<p class=\"total\">Veículos neste local: <b>" + lista.Count + "</b></p>";
+                litTotal.Text = lista.Count.ToString();
                 rptVeiculos.DataSource = lista;
                 rptVeiculos.DataBind();
             }

@@ -2,8 +2,7 @@
 
 <asp:Content ContentPlaceHolderID="Conteudo" runat="server">
     <asp:Panel ID="pnlLista" runat="server">
-        <h1>Locais</h1>
-        <a class="botao" href="Locais.aspx?novo=1">Novo local</a>
+        <h1 class="cabecalho-contagem">Locais <span class="contador" title="Locais cadastrados"><small>Qtd.</small><asp:Literal ID="litQuantidadeLocais" runat="server" /></span></h1>
         <asp:Repeater ID="rptLocais" runat="server">
             <HeaderTemplate>
                 <ul class="locais">
@@ -22,6 +21,7 @@
             </ItemTemplate>
             <FooterTemplate></ul></FooterTemplate>
         </asp:Repeater>
+        <a class="botao" href="Locais.aspx?novo=1">Novo local</a>
     </asp:Panel>
 
     <asp:Panel ID="pnlCadastro" runat="server" Visible="false">

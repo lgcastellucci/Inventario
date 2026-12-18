@@ -174,10 +174,36 @@ li {
     background: var(--papel)
 }
 
-.total {
-    color: var(--suave);
-    margin: 0 0 12px
+.cabecalho-contagem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 20px 0 16px;
 }
+
+    .cabecalho-contagem .contador {
+        flex: none;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 5px 9px;
+        border: 1px solid var(--texto);
+        border-radius: 7px;
+        background: var(--fundo);
+        color: var(--texto);
+        font-size: 1rem;
+        font-weight: 700;
+        vertical-align: middle
+    }
+
+        .cabecalho-contagem .contador small {
+            color: var(--suave);
+            font-size: .65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em
+        }
 
 .veiculos li {
     padding: 0;
@@ -255,6 +281,10 @@ li {
     .locais .local-editar:hover, .locais .local-editar:focus-visible {
         opacity: 1
     }
+
+.locais + .botao {
+    margin-top: 28px
+}
 
 .abas {
     display: flex;
