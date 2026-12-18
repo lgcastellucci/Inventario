@@ -13,13 +13,14 @@
     <asp:Repeater ID="rptHistorico" runat="server">
         <HeaderTemplate>
             <h2>Histórico</h2>
-            <ul class="historico">
+            <ul class="historico historico-interativo">
         </HeaderTemplate>
         <ItemTemplate>
             <li class='<%# (bool)Eval("Cancelada") ? "cancelada" : "" %><%# (int)Eval("Id") == IdAtual ? " atual-passo" : "" %>'>
                 <a class="mov-link" href='<%# Eval("Id", "Fotos.aspx?id={0}") %>'>
                     <span class="mov-info">
                         <b><%#: Eval("Nome") %></b>
+                        <span class="so-leitor" runat="server" visible='<%# (int)Eval("Id") == IdAtual %>'>Local atual</span>
                         <small><%#: Eval("Cidade") %> &middot; <%#: Inventario.Models.Db.HaQuanto((DateTime)Eval("DataHora")) %> &middot; <span class="data-abs"><%#: Eval("DataHora", "{0:dd/MM/yyyy HH:mm}") %></span><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
                         <small><%#: Eval("Observacao") %></small>
                     </span>

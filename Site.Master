@@ -20,7 +20,7 @@
         <% if (Request.IsAuthenticated)
             { %>
         <header class="usuario-autenticado">
-            <span>Olá, <strong><%= Server.HtmlEncode(NomeUsuario) %></strong></span>
+            <span><strong><%= Server.HtmlEncode(NomeUsuario) %></strong></span>
             <asp:Button runat="server" Text="Sair" CssClass="botao-sair" CausesValidation="false" OnClick="Sair" />
         </header>
         <% } %>
