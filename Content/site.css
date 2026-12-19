@@ -6,7 +6,8 @@
     --faixa: #f5c400;
     --texto: #18222b;
     --suave: #5b6975;
-    --cancelada: #8c1d13
+    --cancelada: #8c1d13;
+    --nav-h: 60px
 }
 
 * {
@@ -18,7 +19,7 @@ body {
     background: var(--fundo);
     color: var(--texto);
     font: 17px/1.45 "Segoe UI",Roboto,sans-serif;
-    padding-bottom: 80px
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px)
 }
 
 main {
@@ -452,16 +453,29 @@ nav {
     left: 0;
     right: 0;
     display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
     background: var(--asfalto)
 }
 
     nav a {
         flex: 1;
-        text-align: center;
-        padding: 18px 4px;
-        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: var(--nav-h);
+        padding: 8px 4px;
+        border-top: 3px solid transparent;
+        color: rgba(255,255,255,.7);
+        font-size: .75rem;
         text-decoration: none
     }
+
+        nav a.ativo {
+            color: var(--faixa);
+            border-top-color: var(--faixa)
+        }
 
 :focus-visible {
     outline: 3px solid #1769aa;
@@ -478,7 +492,7 @@ nav {
 
 input[type=submit].fixo {
     position: sticky;
-    bottom: 68px;
+    bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);
     z-index: 5;
     box-shadow: 0 -12px 12px -4px var(--fundo)
 }

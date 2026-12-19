@@ -30,6 +30,19 @@ namespace Inventario
             }
         }
 
+        // Marca a aba do menu inferior que corresponde à página atual
+        protected string Ativa(params string[] paginas)
+        {
+            foreach (var pagina in paginas)
+            {
+                if (Request.Path.EndsWith("/" + pagina + ".aspx", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "class=\"ativo\" aria-current=\"page\"";
+                }
+            }
+            return "";
+        }
+
         protected void Sair(object sender, EventArgs e)
         {
             FormsAuthentication.SignOut();

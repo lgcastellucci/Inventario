@@ -4,7 +4,7 @@
 <html lang="pt-BR">
 <head runat="server">
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Inventário de automóveis</title>
     <meta name="theme-color" content="#22303c" />
     <link rel="manifest" href="Content/manifest.json" />
@@ -30,10 +30,32 @@
     </form>
     <% if (Request.IsAuthenticated)
         { %>
-    <nav>
-        <a href="Default.aspx">Veículos</a>
-        <a href="Locais.aspx">Locais</a>
-        <a href="Relatorios.aspx">Relatórios</a>
+    <nav aria-label="Principal">
+        <a href="Default.aspx" <%= Ativa("Default", "Movimentar", "Fotos") %>>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 17H3v-4l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6v4h-2" />
+                <path d="M9 17h6" />
+                <circle cx="7" cy="17" r="2" />
+                <circle cx="17" cy="17" r="2" />
+                <path d="M3 13h18" />
+            </svg>
+            <span>Veículos</span>
+        </a>
+        <a href="Locais.aspx" <%= Ativa("Locais", "Veiculos") %>>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Locais</span>
+        </a>
+        <a href="Relatorios.aspx" <%= Ativa("Relatorios") %>>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Relatórios</span>
+        </a>
     </nav>
     <% } %>
     <script>
