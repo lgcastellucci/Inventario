@@ -795,21 +795,28 @@ input[type=submit].ocupado, input[type=submit]:disabled {
         min-width: 0
     }
 
-input[type=submit].cancelar-movimentacao {
-    flex: none;
-    width: auto;
-    max-width: 145px;
-    min-height: 44px;
-    margin: 0;
-    padding: 6px 10px;
-    font-size: .85rem;
-    line-height: 1.15;
-    white-space: normal;
-    cursor: pointer
-}
-
 input[type=submit].perigo {
     background: var(--papel);
     color: var(--cancelada);
     border: 1px solid #d5b7b4
+}
+
+button.cancelar-movimentacao {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #d5b7b4;
+    border-radius: 8px;
+    background: var(--papel);
+    color: var(--cancelada);
+    cursor: pointer
+}
+
+button.cancelar-movimentacao.ocupado {
+    opacity: .65;
+    cursor: wait
 }

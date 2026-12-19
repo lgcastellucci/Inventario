@@ -2,7 +2,7 @@
 
 <asp:Content ContentPlaceHolderID="Conteudo" runat="server">
     <h1>Relatórios</h1>
-    <button type="button" class="imprimir" onclick="window.print()"><span aria-hidden="true">&#128424;</span> Imprimir relat&oacute;rio</button>
+    <button type="button" class="imprimir" onclick="window.print()"><svg width="20" height="20" aria-hidden="true"><use href="Content/icones/icones.svg#imprimir"></use></svg> Imprimir relat&oacute;rio</button>
     <div class="abas">
         <a id="abaLocais" runat="server" href="Relatorios.aspx?tipo=locais">Veículos por local</a>
         <a id="abaVeiculo" runat="server" href="Relatorios.aspx?tipo=veiculo">Movimentações do veículo</a>

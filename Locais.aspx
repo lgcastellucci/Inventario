@@ -16,7 +16,7 @@
                         </span>
                         <strong class="qtd" title="Veículos neste local"><%# Eval("Veiculos") %></strong>
                     </a>
-                    <a class="local-editar" href='Locais.aspx?id=<%# Eval("Id") %>' title="Editar" aria-label="Editar local">&#9998;</a>
+                    <a class="local-editar" href='Locais.aspx?id=<%# Eval("Id") %>' title="Editar" aria-label="Editar local"><svg width="18" height="18" aria-hidden="true"><use href="Content/icones/icones.svg#editar"></use></svg></a>
                 </li>
             </ItemTemplate>
             <FooterTemplate></ul></FooterTemplate>

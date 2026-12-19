@@ -14,6 +14,6 @@ namespace Inventario
         protected global::System.Web.UI.WebControls.Repeater rptFotos;
         protected global::System.Web.UI.WebControls.Literal litSemFotos;
         protected global::System.Web.UI.WebControls.HyperLink lnkVoltar;
-        protected global::System.Web.UI.WebControls.Button btnCancelar;
+        protected global::System.Web.UI.HtmlControls.HtmlButton btnCancelar;
     }
 }

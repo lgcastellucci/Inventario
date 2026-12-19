@@ -103,6 +103,7 @@
     <Compile Include="Models\Dados.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\icones\icones.svg" />
     <Content Include="Default.aspx" />
     <Content Include="Fotos.aspx" />
     <Content Include="Manual_do_Usuario.html" />
