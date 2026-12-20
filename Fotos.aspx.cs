@@ -62,7 +62,7 @@ namespace Inventario
 
                 string trajeto;
                 if (string.IsNullOrWhiteSpace(movimentacao.LocalAnteriorNome))
-                    trajeto = destino + " - " + cidade;
+                    trajeto = "Cadastro" + " &rarr; " + destino + " - " + cidade;
                 else
                     trajeto = anterior + " - " + cidadeAnterior + " &rarr; " + destino + " - " + cidade;
 

@@ -60,6 +60,13 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Fotos.aspx.designer.cs" />
+    <Compile Include="Movimentacoes.aspx.cs">
+      <DependentUpon>Movimentacoes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Movimentacoes.aspx.designer.cs">
+      <DependentUpon>Movimentacoes.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Movimentar.aspx.cs">
       <DependentUpon>Movimentar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -106,10 +113,13 @@
     <Content Include="Content\icones\icones.svg" />
     <Content Include="Default.aspx" />
     <Content Include="Fotos.aspx" />
-    <Content Include="Manual_do_Usuario.html" />
+    <Content Include="Documentos\manual-usuario.html" />
+    <Content Include="Documentos\manual-instalacao.html" />
+    <Content Include="Movimentacoes.aspx" />
     <Content Include="Movimentar.aspx" />
     <Content Include="Locais.aspx" />
     <Content Include="Relatorios.aspx" />
+    <Content Include="Scripts\movimentacoes.js" />
     <Content Include="Veiculos.aspx" />
     <Content Include="Entrar.aspx" />
     <Content Include="Site.Master" />
