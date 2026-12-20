@@ -21,7 +21,7 @@
                     <span class="mov-info">
                         <b><%#: Eval("Nome") %></b>
                         <span class="so-leitor" runat="server" visible='<%# (int)Eval("Id") == IdAtual %>'>Local atual</span>
-                        <small><%#: Eval("Cidade") %> &middot; <%#: Inventario.Models.Db.HaQuanto((DateTime)Eval("DataHora")) %> &middot; <span class="data-abs"><%#: Eval("DataHora", "{0:dd/MM/yyyy HH:mm}") %></span><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
+                        <small><%#: Eval("Cidade") %><asp:PlaceHolder runat="server" Visible='<%# (DateTime)Eval("DataHora") != DateTime.MinValue %>'> &middot; <%#: Inventario.Models.Db.HaQuanto((DateTime)Eval("DataHora")) %> &middot; <span class="data-abs"><%#: Eval("DataHora", "{0:dd/MM/yyyy HH:mm}") %></span></asp:PlaceHolder><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
                         <small><%#: Eval("Observacao") %></small>
                     </span>
                     <span class="mov-lado">

@@ -5,6 +5,7 @@ Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo
 ## Funcionalidades
 
 - Pesquisa por chassi, com local atual e histórico
+- Consulta de todas as movimentações, da mais recente à primeira, com carregamento por rolagem ou botão
 - Visualização das fotos anexadas a cada movimentação
 - Movimentação entre locais (pátio, oficina, pintura etc.)
 - Cancelamento de movimentação, sem apagar o registro

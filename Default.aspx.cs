@@ -31,7 +31,7 @@ namespace Inventario
             if (chassi == "") return;
             using (var db = Db.Abrir())
             {
-                var lista = db.Query<Passagem>(
+                var movimentacoes = db.Query<Movimentacao>(
                     @"SELECT m.Id, l.Nome, l.Cidade, m.DataHora, m.Observacao, m.Cancelada,
                              (SELECT COUNT(1) FROM INV_Movimentacao_Imagens i WHERE i.MovimentacaoId = m.Id) AS QuantidadeFotos
                       FROM INV_Movimentacao m
@@ -39,7 +39,7 @@ namespace Inventario
                       JOIN INV_Local l ON l.Id = m.LocalId
                       WHERE v.Chassi = @chassi ORDER BY m.DataHora DESC, m.Id DESC", new { chassi }).ToList();
 
-                var atual = lista.FirstOrDefault(p => !p.Cancelada);
+                var atual = movimentacoes.FirstOrDefault(p => !p.Cancelada);
                 IdAtual = atual == null ? 0 : atual.Id;
 
                 var veiculo = db.Query<Veiculo>(
@@ -54,20 +54,35 @@ namespace Inventario
                 else
                 {
                     litAtual.Text = "";
+
                     if (Request.QueryString["ok"] == "1")
-                    {
                         litAtual.Text = "<p class='aviso-ok' role='status'>Movido para " + Server.HtmlEncode(atual.Nome) + " - " + Server.HtmlEncode(atual.Cidade) + "</p>";
-                    }
+
                     litAtual.Text += Cartao.Veiculo(veiculo.Chassi, veiculo.Observacao, atual.Nome, atual.Cidade, atual.DataHora);
                 }
 
                 lnkMovimentar.NavigateUrl = "~/Movimentar.aspx?chassi=" + Uri.EscapeDataString(chassi);
                 lnkMovimentar.Visible = true;
 
-                var encontrado = lista.Count > 0;
+                // Adiciona como primento item da lista o cadastro do veiculo no sistema, caso  haja movimentações
+                if (movimentacoes.Count > 0)
+                {
+                    movimentacoes.Add(new Movimentacao
+                    {
+                        Id = 0,
+                        Nome = "Cadastro do veículo",
+                        Cidade = "",
+                        DataHora = DateTime.MinValue,
+                        Observacao = "",
+                        Cancelada = false,
+                        QuantidadeFotos = 0
+                    });
+                }
+
+                var encontrado = movimentacoes.Count > 0;
                 pnlPesquisa.Visible = !encontrado;
                 rptHistorico.Visible = encontrado;
-                rptHistorico.DataSource = lista;
+                rptHistorico.DataSource = movimentacoes;
                 rptHistorico.DataBind();
             }
         }

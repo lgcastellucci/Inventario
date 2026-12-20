@@ -34,6 +34,9 @@ namespace Inventario.Models
         // "há 2 dias", "há 3 h", "agora"...
         public static string HaQuanto(DateTime data)
         {
+            if (data == DateTime.MinValue)
+                return "";
+
             var d = Agora() - data;
             if (d.TotalMinutes < 1) return "agora";
             if (d.TotalMinutes < 60) return "há " + (int)d.TotalMinutes + " min";
@@ -98,7 +101,7 @@ namespace Inventario.Models
         public List<string> Veiculos { get; set; }
     }
 
-    public class Passagem
+    public class Movimentacao
     {
         public int Id { get; set; }
         public string Nome { get; set; }

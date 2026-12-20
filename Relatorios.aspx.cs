@@ -64,29 +64,29 @@ namespace Inventario
         {
             using (var db = Db.Abrir())
             {
-                var lista = db.Query<Passagem>(
+                var movimentacoes = db.Query<Movimentacao>(
                     @"SELECT m.Id, l.Nome, l.Cidade, m.DataHora, m.Observacao, m.Cancelada
                       FROM INV_Movimentacao m
                       JOIN INV_Veiculo v ON v.Id = m.VeiculoId
                       JOIN INV_Local l ON l.Id = m.LocalId
                       WHERE v.Chassi = @chassi ORDER BY m.DataHora DESC, m.Id DESC", new { chassi }).ToList();
 
-                if (lista.Count == 0)
+                if (movimentacoes.Count == 0)
                 {
                     litResumo.Text = "<p class='erro' role='alert'>Nenhuma movimentação para este chassi.</p>";
                     return;
                 }
 
                 var obsVeiculo = db.Query<string>("SELECT Observacao FROM INV_Veiculo WHERE Chassi = @chassi", new { chassi }).FirstOrDefault();
-                var atual = lista.FirstOrDefault(p => !p.Cancelada);
-                var validas = lista.Count(p => !p.Cancelada);
+                var atual = movimentacoes.FirstOrDefault(p => !p.Cancelada);
+                var validas = movimentacoes.Count(p => !p.Cancelada);
                 litResumo.Text = string.Format(
                     "<section class='atual'><small>Chassi</small><strong>{0}</strong>{4}<span>{1}</span><small class='resumo-mov'>{2} movimentações ({3} canceladas)</small></section>",
                     Server.HtmlEncode(chassi),
                     atual == null ? "Sem local atual" : "Local atual: " + Server.HtmlEncode(atual.Nome + " - " + atual.Cidade),
-                    validas, lista.Count - validas,
+                    validas, movimentacoes.Count - validas,
                     string.IsNullOrWhiteSpace(obsVeiculo) ? "" : "<small class='resumo-mov observacao'>Observação do veículo: " + Server.HtmlEncode(obsVeiculo) + "</small>");
-                rptMovimentos.DataSource = lista;
+                rptMovimentos.DataSource = movimentacoes;
                 rptMovimentos.DataBind();
             }
         }
