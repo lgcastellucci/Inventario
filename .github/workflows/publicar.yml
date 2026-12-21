@@ -1,0 +1,80 @@
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'Documentos/**'
+      - '**.md'
+  workflow_dispatch:
+
+# Só uma publicação por vez
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  VERSAO_BASE: '1.0'
+
+jobs:
+  publicar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - uses: nuget/setup-nuget@v2
+
+      - name: Restaurar pacotes
+        run: nuget restore Inventario.sln
+
+      - name: Compilar e gerar a pasta de publicação (Release)
+        run: msbuild Inventario.csproj /p:Configuration=Release /p:DeployOnBuild=true /p:WebPublishMethod=FileSystem /p:PublishUrl="$env:GITHUB_WORKSPACE\publicar" /v:minimal
+
+      - name: Gravar a versão e a data do build
+        shell: pwsh
+        run: |
+          $agora = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'E. South America Standard Time')
+          $versao = "$($env:VERSAO_BASE).$($env:GITHUB_RUN_NUMBER)"
+          $commit = $env:GITHUB_SHA.Substring(0, 7)
+          $linha = $versao + '|' + $commit + '|' + $agora.ToString('dd/MM/yyyy HH:mm')
+          Set-Content -Path publicar\versao.txt -Value $linha -Encoding ascii
+
+      # O artefato é gerado ANTES de aplicar a conexão, para não expor a senha do banco
+      - name: Guardar o resultado (sem a conexão real)
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ github.run_number }}
+          path: publicar
+          retention-days: 14
+
+      - name: Aplicar a conexão com o banco
+        shell: pwsh
+        env:
+          CONEXAO: ${{ secrets.CONNECTION_STRING }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:CONEXAO)) { throw 'Cadastre o secret CONNECTION_STRING no repositório.' }
+          $arquivo = Join-Path $PWD 'publicar\Web.config'
+          [xml]$xml = Get-Content -Raw -Path $arquivo
+          $no = $xml.configuration.connectionStrings.SelectSingleNode("add[@name='Inventario']")
+          if ($null -eq $no) { throw 'Conexão Inventario não encontrada no Web.config.' }
+          $no.SetAttribute('connectionString', $env:CONEXAO)
+          $xml.Save($arquivo)
+
+      - name: Enviar para a hospedagem (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          protocol: ${{ vars.FTP_PROTOCOLO || 'ftps' }}
+          local-dir: ./publicar/
+          server-dir: ${{ secrets.FTP_DIRETORIO }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/*.pdb
