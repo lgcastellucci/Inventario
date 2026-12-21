@@ -220,14 +220,14 @@ li {
         text-decoration: none
     }
 
-.veiculos .rotulo {
+.veiculos .rotulo, .movimentacoes-gerais .rotulo {
     display: block;
     color: var(--suave);
     text-transform: uppercase;
     letter-spacing: .08em
 }
 
-.veiculos .ocorrencia {
+.veiculos .ocorrencia, .movimentacoes-gerais .ocorrencia {
     flex: 1;
     margin: 0 14px;
     color: #333;
@@ -522,6 +522,37 @@ nav {
             color: var(--faixa);
             border-top-color: var(--faixa)
         }
+
+.nav-movimentacoes {
+    font-size: .65rem
+}
+
+.movimentacoes-gerais li {
+    border-left: 6px solid var(--faixa);
+    overflow-wrap: anywhere
+}
+
+.movimentacao-veiculo {
+    display: flex;
+    align-items: center
+}
+
+    .movimentacao-veiculo > span {
+        min-width: 0
+    }
+
+    .movimentacoes-gerais li span,
+    .movimentacoes-gerais li strong {
+        display: block
+    }
+
+    .movimentacoes-gerais li.movimentacao-cancelada {
+        border-left-color: var(--cancelada)
+    }
+
+    .movimentacoes-gerais li.movimentacao-cancelada > strong:last-child {
+        color: var(--cancelada)
+    }
 
 :focus-visible {
     outline: 3px solid #1769aa;

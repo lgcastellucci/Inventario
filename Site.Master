@@ -50,6 +50,11 @@
                 <use href="Content/icones/icones.svg#locais"></use></svg>
             <span>Locais</span>
         </a>
+        <a href="Movimentacoes.aspx" <%= Ativa("Movimentacoes") %>>
+            <svg width="24" height="24" aria-hidden="true">
+                <use href="Content/icones/icones.svg#movimentacoes"></use></svg>
+            <span class="nav-movimentacoes">Movimentações</span>
+        </a>
         <a href="Relatorios.aspx" <%= Ativa("Relatorios") %>>
             <svg width="24" height="24" aria-hidden="true">
                 <use href="Content/icones/icones.svg#relatorios"></use></svg>
