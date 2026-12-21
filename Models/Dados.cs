@@ -34,9 +34,6 @@ namespace Inventario.Models
         // "há 2 dias", "há 3 h", "agora"...
         public static string HaQuanto(DateTime data)
         {
-            if (data == DateTime.MinValue)
-                return "";
-
             var d = Agora() - data;
             if (d.TotalMinutes < 1) return "agora";
             if (d.TotalMinutes < 60) return "há " + (int)d.TotalMinutes + " min";
@@ -110,5 +107,35 @@ namespace Inventario.Models
         public string Observacao { get; set; }
         public bool Cancelada { get; set; }
         public int QuantidadeFotos { get; set; }
+    }
+
+    public static class Versao
+    {
+        private static string _texto;
+
+        // Lê o versao.txt (gravado pelo GitHub Action no formato versao|commit|data).
+        // Sem o arquivo, como no desenvolvimento local, mostra a data de compilação.
+        public static string Texto
+        {
+            get { return _texto ?? (_texto = Carregar()); }
+        }
+
+        private static string Carregar()
+        {
+            try
+            {
+                var caminho = System.Web.Hosting.HostingEnvironment.MapPath("~/versao.txt");
+                if (caminho != null && System.IO.File.Exists(caminho))
+                {
+                    var p = System.IO.File.ReadAllText(caminho).Trim().Split('|');
+                    if (p.Length == 3) return "v" + p[0] + " \u00b7 " + p[2] + " \u00b7 " + p[1];
+                }
+            }
+            catch (Exception)
+            {
+            }
+            var dll = System.IO.File.GetLastWriteTime(typeof(Versao).Assembly.Location);
+            return "desenvolvimento \u00b7 " + dll.ToString("dd/MM/yyyy HH:mm");
+        }
     }
 }

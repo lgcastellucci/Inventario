@@ -820,3 +820,16 @@ button.cancelar-movimentacao.ocupado {
     opacity: .65;
     cursor: wait
 }
+
+/* ---- Versão do build ---- */
+.versao {
+    margin: 28px 0 0;
+    text-align: center;
+    font-size: .72rem;
+    color: var(--suave);
+    opacity: .75
+}
+
+body.publico .versao {
+    color: #c9d2da
+}

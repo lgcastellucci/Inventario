@@ -5,7 +5,6 @@ Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo
 ## Funcionalidades
 
 - Pesquisa por chassi, com local atual e histórico
-- Consulta de todas as movimentações, da mais recente à primeira, com carregamento por rolagem ou botão
 - Visualização das fotos anexadas a cada movimentação
 - Movimentação entre locais (pátio, oficina, pintura etc.)
 - Cancelamento de movimentação, sem apagar o registro
@@ -30,6 +29,27 @@ Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo
 Os horários de movimentação e de acesso usam o fuso `E. South America Standard Time` (horário de Brasília).
 
 ## Publicação
+
+### Automática (GitHub Actions)
+
+A cada push na branch `main`, o workflow `.github/workflows/publicar.yml` compila em Release, grava a versão e envia o site por FTP. Também pode ser executado em **Actions > Publicar > Run workflow**.
+
+Cadastre em **Settings > Secrets and variables > Actions**:
+
+| Nome | Tipo | Conteúdo |
+| --- | --- | --- |
+| `FTP_SERVIDOR` | Secret | Endereço do FTP da hospedagem |
+| `FTP_USUARIO` | Secret | Usuário do FTP |
+| `FTP_SENHA` | Secret | Senha do FTP |
+| `FTP_DIRETORIO` | Secret | Pasta do site no servidor, terminando em `/` (ex.: `/STF/`) |
+| `CONNECTION_STRING` | Secret | Conexão real com o banco, aplicada só no `Web.config` publicado |
+| `FTP_PROTOCOLO` | Variable (opcional) | `ftps` (padrão), `ftp` ou `ftps-legacy` |
+
+O artefato `site-N` de cada execução traz a pasta publicada, sem a conexão real, para publicação manual se preciso.
+
+**Versão do build:** aparece discreta no fim das páginas, no formato `v1.0.N · data e hora · commit`. O número `N` é o da execução do workflow, e a data é no horário de Brasília. Fora do workflow, como no Visual Studio, aparece `desenvolvimento` e a data de compilação.
+
+### Manual
 
 - Publique em modo **Release** para uma pasta e envie por FTP ou Web Deploy.
 - O domínio precisa ter HTTPS, pois a aplicação redireciona para ele.

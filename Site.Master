@@ -26,6 +26,7 @@
         <% } %>
         <main>
             <asp:ContentPlaceHolder ID="Conteudo" runat="server" />
+            <p class="versao"><%= Server.HtmlEncode(Inventario.Models.Versao.Texto) %></p>
         </main>
     </form>
     <% if (Request.IsAuthenticated)
