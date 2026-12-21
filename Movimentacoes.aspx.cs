@@ -8,9 +8,20 @@ namespace Inventario
 {
     public partial class Movimentacoes : Page
     {
+        protected DateTime Hoje { get; private set; }
+
+        public static string ClasseData(DateTime data, DateTime hoje)
+        {
+            if (data.Date == hoje.Date) return "movimentacao-hoje";
+            if (data.Date == hoje.Date.AddDays(-1)) return "movimentacao-ontem";
+            if (data.Date < hoje.Date) return "movimentacao-anterior";
+            return "";
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack) return;
+            Hoje = Db.Agora().Date;
 
             using (var db = Db.Abrir())
             {

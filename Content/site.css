@@ -438,22 +438,22 @@ a.link {
         list-style: none
     }
 
-    .menu-usuario summary svg {
-        width: 34px;
-        height: 34px;
-        padding: 6px;
-        border-radius: 50%;
-        background: var(--asfalto)
-    }
+        .menu-usuario summary svg {
+            width: 34px;
+            height: 34px;
+            padding: 6px;
+            border-radius: 50%;
+            background: var(--asfalto)
+        }
 
-    .menu-usuario summary::-webkit-details-marker {
-        display: none
-    }
+        .menu-usuario summary::-webkit-details-marker {
+            display: none
+        }
 
-    .menu-usuario summary:focus-visible {
-        outline: 3px solid var(--asfalto);
-        outline-offset: 2px
-    }
+        .menu-usuario summary:focus-visible {
+            outline: 3px solid var(--asfalto);
+            outline-offset: 2px
+        }
 
 .menu-usuario-opcoes {
     position: absolute;
@@ -527,10 +527,49 @@ nav {
     font-size: .65rem
 }
 
+.legenda-movimentacoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--texto);
+    font-size: .8rem
+}
+
+    .legenda-movimentacoes span {
+        padding: 3px 8px;
+        border-radius: 6px
+    }
+
+.movimentacao-hoje {
+    background: #e3f4e1
+}
+
+.movimentacao-ontem {
+    background: #fff3cc
+}
+
+.movimentacao-anterior {
+    background: #e8eef5
+}
+
 .movimentacoes-gerais li {
+    padding: 10px;
     border-left: 6px solid var(--faixa);
+    font-size: 1.0rem;
     overflow-wrap: anywhere
 }
+
+    .movimentacoes-gerais li.movimentacao-hoje {
+        background: #e3f4e1
+    }
+
+    .movimentacoes-gerais li.movimentacao-ontem {
+        background: #fff3cc
+    }
+
+    .movimentacoes-gerais li.movimentacao-anterior {
+        background: #e8eef5
+    }
 
 .movimentacao-veiculo {
     display: flex;
@@ -541,14 +580,14 @@ nav {
         min-width: 0
     }
 
-    .movimentacoes-gerais li span,
-    .movimentacoes-gerais li strong {
-        display: block
-    }
+.movimentacoes-gerais li span,
+.movimentacoes-gerais li strong {
+    display: block
+}
 
-    .movimentacoes-gerais li.movimentacao-cancelada {
-        border-left-color: var(--cancelada)
-    }
+.movimentacoes-gerais li.movimentacao-cancelada {
+    border-left-color: var(--cancelada)
+}
 
     .movimentacoes-gerais li.movimentacao-cancelada > strong:last-child {
         color: var(--cancelada)
