@@ -88,6 +88,7 @@ jobs:
           username: ${{ secrets.FTP_USUARIO }}
           password: ${{ secrets.FTP_SENHA }}
           protocol: ${{ vars.FTP_PROTOCOLO || 'ftps' }}
+          log-level: verbose
           local-dir: ./publicar/
           server-dir: ${{ secrets.FTP_DIRETORIO }}
           exclude: |
