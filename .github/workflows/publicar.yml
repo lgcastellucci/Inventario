@@ -33,7 +33,13 @@ jobs:
         run: nuget restore Inventario.sln
 
       - name: Compilar e gerar a pasta de publicação (Release)
-        run: msbuild Inventario.csproj /p:Configuration=Release /p:DeployOnBuild=true /p:WebPublishMethod=FileSystem /p:PublishUrl="$env:GITHUB_WORKSPACE\publicar" /v:minimal
+        shell: pwsh
+        run: |
+          $destino = Join-Path $env:GITHUB_WORKSPACE 'publicar'
+          msbuild Inventario.csproj /p:Configuration=Release /p:DeployOnBuild=true /p:DeployTarget=WebPublish /p:WebPublishMethod=FileSystem /p:PublishProvider=FileSystem "/p:publishUrl=$destino" /v:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path (Join-Path $destino 'Web.config') -PathType Leaf)) { throw 'Publicação não gerou o Web.config no diretório esperado.' }
+          if (-not (Test-Path (Join-Path $destino 'bin\Inventario.dll') -PathType Leaf)) { throw 'Publicação não gerou o assembly no diretório esperado.' }
 
       - name: Gravar a versão e a data do build
         shell: pwsh
@@ -44,7 +50,17 @@ jobs:
           $linha = $versao + '|' + $commit + '|' + $agora.ToString('dd/MM/yyyy HH:mm')
           Set-Content -Path publicar\versao.txt -Value $linha -Encoding ascii
 
-      # O artefato é gerado ANTES de aplicar a conexão, para não expor a senha do banco
+      - name: Remover conexão do artefato
+        shell: pwsh
+        run: |
+          $arquivo = Join-Path $env:GITHUB_WORKSPACE 'publicar\Web.config'
+          [xml]$xml = Get-Content -Raw -Path $arquivo
+          $no = $xml.configuration.connectionStrings.SelectSingleNode("add[@name='Inventario']")
+          if ($null -eq $no) { throw 'Conexão Inventario não encontrada no Web.config.' }
+          $no.SetAttribute('connectionString', 'Server=SERVIDOR;Database=BANCO;User Id=USUARIO;Password=SENHA;')
+          $xml.Save($arquivo)
+
+      # O artefato é gerado antes de aplicar o secret de conexão.
       - name: Guardar o resultado (sem a conexão real)
         uses: actions/upload-artifact@v4
         with:
