@@ -13,8 +13,16 @@ namespace Inventario.Models
         public static SqlConnection Abrir()
         {
             var c = new SqlConnection(ConfigurationManager.ConnectionStrings["Inventario"].ConnectionString);
-            c.Open();
-            return c;
+            try
+            {
+                c.Open();
+                return c;
+            }
+            catch (Exception)
+            {
+                c.Dispose();
+                throw new Exception("Não foi possível abrir a conexão com o banco de dados.");
+            }
         }
 
         public static string Chassi(string valor)

@@ -10,6 +10,7 @@
     </asp:Panel>
     <asp:Literal ID="litAtual" runat="server" />
     <asp:HyperLink ID="lnkMovimentar" runat="server" CssClass="botao" Text="Movimentar veículo" Visible="false" />
+
     <asp:Repeater ID="rptHistorico" runat="server">
         <HeaderTemplate>
             <h2>Histórico</h2>

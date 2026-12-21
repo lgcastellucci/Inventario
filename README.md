@@ -32,7 +32,9 @@ Os horários de movimentação e de acesso usam o fuso `E. South America Standar
 
 ### Automática (GitHub Actions)
 
-A cada push na branch `main`, o workflow `.github/workflows/publicar.yml` compila em Release, grava a versão e envia o site por FTP. Também pode ser executado em **Actions > Publicar > Run workflow**.
+A cada push na branch `main`, o workflow `.github/workflows/publicar.yml` compila em Release, grava a versão e envia o site com WinSCP. Também pode ser executado em **Actions > Publicar > Run workflow**.
+
+O envio transfere novamente os arquivos publicados e pode sobrescrever arquivos de mesmo nome no destino. Não remove arquivos que existam apenas no servidor e não usa o arquivo de estado da action FTP anterior. Confirme a pasta de destino e faça backup antes de publicar.
 
 Cadastre em **Settings > Secrets and variables > Actions**:
 

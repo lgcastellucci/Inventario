@@ -1,12 +1,13 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Fotos.aspx.cs" Inherits="Inventario.Fotos" %>
 
 <asp:Content ContentPlaceHolderID="Conteudo" runat="server">
-    <div class="cabecalho-movimentacao">
-        <h1>Detalhe da movimentação</h1>
-        <button id="btnCancelar" runat="server" type="submit" class="cancelar-movimentacao" visible="false" causesvalidation="false" title="Cancelar movimentação" aria-label="Cancelar movimentação" onclick="if (!confirm('Cancelar esta movimentação?')) return false;" onserverclick="Cancelar"><svg width="20" height="20" aria-hidden="true"><use href="Content/icones/icones.svg#lixeira"></use></svg></button>
-    </div>
     <asp:Literal ID="litErro" runat="server" />
     <asp:Literal ID="litVeiculo" runat="server" />
+
+    <div class="cabecalho-movimentacao">
+        <h2>Detalhe da movimentação</h2>
+        <button id="btnCancelar" runat="server" type="submit" class="cancelar-movimentacao" visible="false" causesvalidation="false" title="Cancelar movimentação" aria-label="Cancelar movimentação" onclick="if (!confirm('Cancelar esta movimentação?')) return false;" onserverclick="Cancelar"><svg width="20" height="20" aria-hidden="true"><use href="Content/icones/icones.svg#lixeira"></use></svg></button>
+    </div>
     <asp:Literal ID="litMovimentacao" runat="server" />
     <asp:Repeater ID="rptFotos" runat="server">
         <HeaderTemplate><h2>Fotos</h2><div class="galeria-movimentacao"></HeaderTemplate>

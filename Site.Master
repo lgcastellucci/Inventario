@@ -20,8 +20,16 @@
         <% if (Request.IsAuthenticated)
             { %>
         <header class="usuario-autenticado">
-            <span><strong><%= Server.HtmlEncode(NomeUsuario) %></strong></span>
-            <asp:Button runat="server" Text="Sair" CssClass="botao-sair" CausesValidation="false" OnClick="Sair" />
+            <details class="menu-usuario">
+                <summary aria-label="Menu do usuário">
+                    <span><svg width="24" height="24" aria-hidden="true">
+                        <use href="Content/icones/icones.svg#usuario"></use></svg></span>
+                </summary>
+                <div class="menu-usuario-opcoes">
+                    <asp:Button runat="server" Text="Sair" CssClass="botao-sair" CausesValidation="false" OnClick="Sair" />
+                </div>
+            </details>
+            <strong><%= Server.HtmlEncode(NomeUsuario) %></strong>
         </header>
         <% } %>
         <main>
@@ -33,21 +41,37 @@
         { %>
     <nav aria-label="Principal">
         <a href="Default.aspx" <%= Ativa("Default", "Movimentar", "Fotos") %>>
-            <svg width="24" height="24" aria-hidden="true"><use href="Content/icones/icones.svg#veiculos"></use></svg>
+            <svg width="24" height="24" aria-hidden="true">
+                <use href="Content/icones/icones.svg#veiculos"></use></svg>
             <span>Veículos</span>
         </a>
         <a href="Locais.aspx" <%= Ativa("Locais", "Veiculos") %>>
-            <svg width="24" height="24" aria-hidden="true"><use href="Content/icones/icones.svg#locais"></use></svg>
+            <svg width="24" height="24" aria-hidden="true">
+                <use href="Content/icones/icones.svg#locais"></use></svg>
             <span>Locais</span>
         </a>
         <a href="Relatorios.aspx" <%= Ativa("Relatorios") %>>
-            <svg width="24" height="24" aria-hidden="true"><use href="Content/icones/icones.svg#relatorios"></use></svg>
+            <svg width="24" height="24" aria-hidden="true">
+                <use href="Content/icones/icones.svg#relatorios"></use></svg>
             <span>Relatórios</span>
         </a>
     </nav>
     <% } %>
     <script>
         (function () {
+            var menuUsuario = document.querySelector('.menu-usuario');
+            if (menuUsuario) {
+                document.addEventListener('click', function (e) {
+                    if (!menuUsuario.contains(e.target)) menuUsuario.open = false;
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && menuUsuario.open) {
+                        menuUsuario.open = false;
+                        menuUsuario.querySelector('summary').focus();
+                    }
+                });
+            }
+
             // Chassi: cursor pronto para digitar e sem espaços ou quebras de linha ao colar
             var chassi = document.querySelector('input.chassi');
             if (chassi) {

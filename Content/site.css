@@ -94,7 +94,6 @@ input, select, .botao {
 }
 
 .atual {
-    margin-top: 20px;
     padding: 16px;
     background: var(--asfalto);
     color: #fff;
@@ -412,7 +411,7 @@ a.link {
     margin: 0 auto;
     padding: 12px 16px 0;
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
     gap: 12px;
     color: var(--suave);
@@ -423,18 +422,65 @@ a.link {
         color: var(--texto)
     }
 
-input[type=submit].botao-sair {
-    width: auto;
-    min-height: 32px;
-    margin: 0;
-    padding: 5px 14px;
+.menu-usuario {
+    position: relative
+}
+
+    .menu-usuario summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        color: var(--papel);
+        cursor: pointer;
+        list-style: none
+    }
+
+    .menu-usuario summary svg {
+        width: 34px;
+        height: 34px;
+        padding: 6px;
+        border-radius: 50%;
+        background: var(--asfalto)
+    }
+
+    .menu-usuario summary::-webkit-details-marker {
+        display: none
+    }
+
+    .menu-usuario summary:focus-visible {
+        outline: 3px solid var(--asfalto);
+        outline-offset: 2px
+    }
+
+.menu-usuario-opcoes {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 150px;
+    padding: 4px;
     background: var(--papel);
-    border: 1px solid #d5b7b4;
+    border: 1px solid #d5dce1;
     border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15)
+}
+
+input[type=submit].botao-sair {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 12px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
     color: var(--cancelada);
     font-size: .9rem;
     line-height: 1.2;
     font-weight: 600;
+    text-align: left;
     cursor: pointer
 }
 
@@ -788,11 +834,16 @@ input[type=submit].ocupado, input[type=submit]:disabled {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px
+    gap: 12px;
+    margin-top: 16px
 }
 
-    .cabecalho-movimentacao h1 {
-        min-width: 0
+    .cabecalho-movimentacao h2 {
+        margin: 0
+    }
+
+    .cabecalho-movimentacao + .resumo-fotos {
+        margin-top: 4px
     }
 
 input[type=submit].perigo {
@@ -816,10 +867,10 @@ button.cancelar-movimentacao {
     cursor: pointer
 }
 
-button.cancelar-movimentacao.ocupado {
-    opacity: .65;
-    cursor: wait
-}
+    button.cancelar-movimentacao.ocupado {
+        opacity: .65;
+        cursor: wait
+    }
 
 /* ---- Versão do build ---- */
 .versao {
