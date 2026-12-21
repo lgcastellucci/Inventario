@@ -1,7 +1,7 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Movimentacoes.aspx.cs" Inherits="Inventario.Movimentacoes" %>
 
 <asp:Content ContentPlaceHolderID="Conteudo" runat="server">
-    <h1>Ultimas movimentações realizadas</h1>
+    <h1>Ultimas movimentações</h1>
     <asp:Panel ID="pnlVazio" runat="server" Visible="false">
         <p>Nenhuma movimentação registrada.</p>
     </asp:Panel>
