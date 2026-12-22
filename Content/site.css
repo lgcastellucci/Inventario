@@ -468,6 +468,27 @@ a.link {
     box-shadow: 0 4px 12px rgba(0, 0, 0, .15)
 }
 
+.menu-usuario-opcoes a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    color: var(--texto);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap
+}
+
+    .menu-usuario-opcoes a:hover {
+        background: #e1e6e9
+    }
+
+    .menu-usuario-opcoes a:focus-visible {
+        outline: 3px solid var(--asfalto);
+        outline-offset: -3px
+    }
+
 input[type=submit].botao-sair {
     width: 100%;
     min-height: 44px;

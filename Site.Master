@@ -26,6 +26,8 @@
                         <use href="Content/icones/icones.svg#usuario"></use></svg></span>
                 </summary>
                 <div class="menu-usuario-opcoes">
+                    <a href='<%= ResolveUrl("~/Documentos/manual-instalacao.html") %>'>Como instalar</a>
+                    <a href='<%= ResolveUrl("~/Documentos/manual-usuario.html") %>'>Como usar</a>
                     <asp:Button runat="server" Text="Sair" CssClass="botao-sair" CausesValidation="false" OnClick="Sair" />
                 </div>
             </details>
