@@ -682,11 +682,25 @@ nav {
     justify-content: center
 }
 
-input[type=submit].fixo {
-    position: sticky;
-    bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);
-    z-index: 5;
-    box-shadow: 0 -12px 12px -4px var(--fundo)
+.formulario-movimentacao h1 {
+    margin: 4px 0 12px
+}
+
+.formulario-movimentacao > label {
+    margin: 8px 0 0px
+}
+
+.formulario-movimentacao .botoes-foto .botao {
+    margin-top: 4px
+}
+
+.formulario-movimentacao .fotos-prev {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 72px));
+    margin-top: 8px
+}
+
+.formulario-movimentacao .fotos-prev:empty {
+    margin-top: 0
 }
 
 input[type=submit].ocupado, input[type=submit]:disabled {
