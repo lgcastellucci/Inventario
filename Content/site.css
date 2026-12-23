@@ -65,6 +65,10 @@ input, select, .botao {
         text-decoration: none
     }
 
+        input[type=submit] + .atual {
+            margin-top: 16px
+        }
+
 .marcar input {
     width: auto;
     min-height: 0;
@@ -468,26 +472,26 @@ a.link {
     box-shadow: 0 4px 12px rgba(0, 0, 0, .15)
 }
 
-.menu-usuario-opcoes a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    color: var(--texto);
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap
-}
-
-    .menu-usuario-opcoes a:hover {
-        background: #e1e6e9
+    .menu-usuario-opcoes a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 4px;
+        color: var(--texto);
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap
     }
 
-    .menu-usuario-opcoes a:focus-visible {
-        outline: 3px solid var(--asfalto);
-        outline-offset: -3px
-    }
+        .menu-usuario-opcoes a:hover {
+            background: #e1e6e9
+        }
+
+        .menu-usuario-opcoes a:focus-visible {
+            outline: 3px solid var(--asfalto);
+            outline-offset: -3px
+        }
 
 input[type=submit].botao-sair {
     width: 100%;
@@ -612,9 +616,29 @@ nav {
     border-left-color: var(--cancelada)
 }
 
-    .movimentacoes-gerais li.movimentacao-cancelada > strong:last-child {
+    .movimentacoes-gerais li.movimentacao-cancelada .movimentacao-cancelada-label {
         color: var(--cancelada)
     }
+
+.resumo-fotos.movimentacao-hoje {
+    background: #e3f4e1
+}
+
+.resumo-fotos.movimentacao-ontem {
+    background: #fff3cc
+}
+
+.resumo-fotos.movimentacao-anterior {
+    background: #e8eef5
+}
+
+.resumo-fotos.movimentacao-cancelada {
+    border-left: 6px solid var(--cancelada)
+}
+
+.resumo-fotos .movimentacao-cancelada-label {
+    color: var(--cancelada)
+}
 
 :focus-visible {
     outline: 3px solid #1769aa;

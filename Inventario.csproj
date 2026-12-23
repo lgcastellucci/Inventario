@@ -131,16 +131,18 @@
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="packages.config" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\PublicarNoDockerContainer.pubxml" />	
     <None Include="README.md" />
     <None Include=".gitignore" />
+    <None Include=".github\workflows\publicar.yml" />
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
-    </None>	
+    </None>
     <None Include="Scripts_SQL\criar_tabelas.sql" />
-    <None Include=".github\workflows\publicar.yml" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" />

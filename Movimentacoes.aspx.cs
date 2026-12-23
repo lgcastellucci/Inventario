@@ -8,20 +8,10 @@ namespace Inventario
 {
     public partial class Movimentacoes : Page
     {
-        protected DateTime Hoje { get; private set; }
-
-        public static string ClasseData(DateTime data, DateTime hoje)
-        {
-            if (data.Date == hoje.Date) return "movimentacao-hoje";
-            if (data.Date == hoje.Date.AddDays(-1)) return "movimentacao-ontem";
-            if (data.Date < hoje.Date) return "movimentacao-anterior";
-            return "";
-        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack) return;
-            Hoje = Db.Agora().Date;
 
             using (var db = Db.Abrir())
             {
@@ -46,33 +36,6 @@ namespace Inventario
                 pnlVazio.Visible = movimentacoes.Count == 0;
                 rptMovimentacoes.DataSource = movimentacoes;
                 rptMovimentacoes.DataBind();
-            }
-        }
-    }
-
-    public class MovimentacaoGeral
-    {
-        public string Chassi { get; set; }
-        public string VeiculoObservacao { get; set; }
-        public string Local { get; set; }
-        public string Cidade { get; set; }
-        public DateTime DataHora { get; set; }
-        public string Observacao { get; set; }
-        public bool Cancelada { get; set; }
-        public string Usuario { get; set; }
-        public string LocalAnterior { get; set; }
-        public string CidadeAnterior { get; set; }
-        public string Trajeto
-        {
-            get
-            {
-                string trajeto;
-                if (string.IsNullOrWhiteSpace(LocalAnterior))
-                    trajeto = "Cadastro" + " \u2192 " + Local + " - " + Cidade;
-                else
-                    trajeto = LocalAnterior + " - " + CidadeAnterior + " \u2192 " + Local + " - " + Cidade;
-
-                return trajeto;
             }
         }
     }

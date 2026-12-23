@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using Dapper;
@@ -80,12 +79,17 @@ namespace Inventario
                 var obsVeiculo = db.Query<string>("SELECT Observacao FROM INV_Veiculo WHERE Chassi = @chassi", new { chassi }).FirstOrDefault();
                 var atual = movimentacoes.FirstOrDefault(p => !p.Cancelada);
                 var validas = movimentacoes.Count(p => !p.Cancelada);
+                var total = movimentacoes.Count;
+                var canceladas = total - validas;
+                var resumo = total + (total == 1 ? " movimentação" : " movimentações") + (canceladas == 0 ? "" : " (" + canceladas + (canceladas == 1 ? " cancelada)" : " canceladas)"));
                 litResumo.Text = string.Format(
-                    "<section class='atual'><small>Chassi</small><strong>{0}</strong>{4}<span>{1}</span><small class='resumo-mov'>{2} movimentações ({3} canceladas)</small></section>",
+                    "<section class='atual'><small>Chassi</small><strong>{0}</strong>{3}<span>{1}</span><small class='resumo-mov'>{2}</small></section>",
                     Server.HtmlEncode(chassi),
                     atual == null ? "Sem local atual" : "Local atual: " + Server.HtmlEncode(atual.Nome + " - " + atual.Cidade),
-                    validas, movimentacoes.Count - validas,
+                    resumo,
                     string.IsNullOrWhiteSpace(obsVeiculo) ? "" : "<small class='resumo-mov observacao'>Observação do veículo: " + Server.HtmlEncode(obsVeiculo) + "</small>");
+
+
                 rptMovimentos.DataSource = movimentacoes;
                 rptMovimentos.DataBind();
             }

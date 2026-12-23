@@ -117,6 +117,75 @@ namespace Inventario.Models
         public int QuantidadeFotos { get; set; }
     }
 
+    public class MovimentacaoGeral
+    {
+        public int Id { get; set; }
+        public int VeiculoId { get; set; }
+        public string Chassi { get; set; }
+        public string VeiculoObservacao { get; set; }
+        public string Local { get; set; }
+        public string Cidade { get; set; }
+        public DateTime DataHora { get; set; }
+        public string Observacao { get; set; }
+        public bool Cancelada { get; set; }
+        public string Usuario { get; set; }
+        public string LocalAnterior { get; set; }
+        public string CidadeAnterior { get; set; }
+
+        public string Trajeto
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(LocalAnterior))
+                    return "Cadastro \u2192 " + Local + " - " + Cidade;
+                return LocalAnterior + " - " + CidadeAnterior + " \u2192 " + Local + " - " + Cidade;
+            }
+        }
+    }
+
+    public static class MovimentacaoResumo
+    {
+        public static string ClasseData(MovimentacaoGeral movimentacao)
+        {
+            var hoje = Db.Agora().Date;
+            var classe = "";
+
+            if (movimentacao != null)
+            {
+                if (movimentacao.DataHora.Date == hoje)
+                    classe = "movimentacao-hoje";
+                else if (movimentacao.DataHora.Date == hoje.AddDays(-1))
+                    classe = "movimentacao-ontem";
+                else if (movimentacao.DataHora.Date < hoje)
+                    classe = "movimentacao-anterior";
+
+                if (movimentacao.Cancelada)
+                    classe += " movimentacao-cancelada";
+            }
+
+            return classe;
+        }
+
+        public static string Html(MovimentacaoGeral movimentacao)
+        {
+            Func<string, string> h = System.Net.WebUtility.HtmlEncode;
+            var html = new StringBuilder();
+            html.Append("<div class='movimentacao-veiculo'><span><small class='rotulo'>Chassi</small><span class='chassi'>")
+                .Append(h(movimentacao.Chassi)).Append("</span></span>");
+            if (!string.IsNullOrWhiteSpace(movimentacao.VeiculoObservacao))
+                html.Append("<span class='ocorrencia'>").Append(h(movimentacao.VeiculoObservacao)).Append("</span>");
+            html.Append("</div><span>").Append(h(movimentacao.DataHora.ToString("dd/MM/yyyy 'às' HH:mm")));
+            if (!string.IsNullOrWhiteSpace(movimentacao.Usuario))
+                html.Append(" · ").Append(h(movimentacao.Usuario));
+            html.Append("</span><strong class='movimentacao-trajeto'>").Append(h(movimentacao.Trajeto)).Append("</strong>");
+            if (!string.IsNullOrWhiteSpace(movimentacao.Observacao))
+                html.Append("<span>Observação: ").Append(h(movimentacao.Observacao)).Append("</span>");
+            if (movimentacao.Cancelada)
+                html.Append("<strong class='movimentacao-cancelada-label'>Movimentação cancelada</strong>");
+            return html.ToString();
+        }
+    }
+
     public static class Versao
     {
         private static string _texto;
