@@ -55,6 +55,38 @@ input, select, .botao {
     color: var(--texto)
 }
 
+.senha-campo {
+    position: relative
+}
+
+    .senha-campo input {
+        padding-right: 52px
+}
+
+.mostrar-senha {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--suave);
+    cursor: pointer
+}
+
+    .mostrar-senha:hover,
+    .mostrar-senha:focus-visible {
+        background: #e8eef2;
+        color: var(--texto)
+    }
+
     input[type=submit], .botao {
         display: block;
         margin-top: 16px;
@@ -548,9 +580,6 @@ nav {
             border-top-color: var(--faixa)
         }
 
-.nav-movimentacoes {
-    font-size: .65rem
-}
 
 .legenda-movimentacoes {
     display: grid;
