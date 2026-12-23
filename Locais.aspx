@@ -11,12 +11,14 @@
                 <li class='<%# (bool)Eval("Ativo") ? "" : "inativo" %>'>
                     <a class="local-info" href='Veiculos.aspx?id=<%# Eval("Id") %>'>
                         <span>
-                            <b><%#: Eval("Nome") %></b>
-                            <small><%#: Eval("Cidade") %><%# (bool)Eval("Ativo") ? "" : " (inativo)" %></small>
+                            <b><%# System.Web.HttpUtility.HtmlEncode(Eval("Nome")) %></b>
+                            <small><%# System.Web.HttpUtility.HtmlEncode(Eval("Cidade")) %><%# (bool)Eval("Ativo") ? "" : " (inativo)" %></small>
                         </span>
                         <strong class="qtd" title="Veículos neste local"><%# Eval("Veiculos") %></strong>
                     </a>
-                    <a class="local-editar" href='Locais.aspx?id=<%# Eval("Id") %>' title="Editar" aria-label="Editar local"><svg width="18" height="18" aria-hidden="true"><use href="Content/icones/icones.svg#editar"></use></svg></a>
+                    <a class="local-editar" href='Locais.aspx?id=<%# Eval("Id") %>' title="Editar" aria-label="Editar local">
+                        <svg width="18" height="18" aria-hidden="true">
+                            <use href="Content/icones/icones.svg#editar"></use></svg></a>
                 </li>
             </ItemTemplate>
             <FooterTemplate></ul></FooterTemplate>

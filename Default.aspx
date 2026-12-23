@@ -19,19 +19,21 @@
         <ItemTemplate>
             <li class='<%# (bool)Eval("Cancelada") ? "cancelada" : "" %><%# (int)Eval("Id") > 0 && (int)Eval("Id") == IdAtual ? " atual-passo" : "" %>'>
                 <asp:PlaceHolder runat="server" Visible='<%# (int)Eval("Id") == 0 %>'>
-                    <b><%#: Eval("Nome") %></b>
+                    <b><%# System.Web.HttpUtility.HtmlEncode(Eval("Nome")) %></b>
                 </asp:PlaceHolder>
                 <asp:PlaceHolder runat="server" Visible='<%# (int)Eval("Id") > 0 %>'>
                     <a class="mov-link" href='<%# Eval("Id", "Fotos.aspx?id={0}") %>'>
                         <span class="mov-info">
-                            <b><%#: Eval("Nome") %></b>
+                            <b><%# System.Web.HttpUtility.HtmlEncode(Eval("Nome")) %></b>
                             <span class="so-leitor" runat="server" visible='<%# (int)Eval("Id") == IdAtual %>'>Local atual</span>
-                            <small><%#: Eval("Cidade") %><asp:PlaceHolder runat="server" Visible='<%# (DateTime)Eval("DataHora") != DateTime.MinValue %>'> &middot; <%#: Inventario.Models.Db.HaQuanto((DateTime)Eval("DataHora")) %> &middot; <span class="data-abs"><%#: Eval("DataHora", "{0:dd/MM/yyyy HH:mm}") %></span></asp:PlaceHolder><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
-                            <small><%#: Eval("Observacao") %></small>
+                            <small><%# System.Web.HttpUtility.HtmlEncode(Eval("Cidade")) %><asp:PlaceHolder runat="server" Visible='<%# (DateTime)Eval("DataHora") != DateTime.MinValue %>'>&middot; <%# System.Web.HttpUtility.HtmlEncode(Inventario.Models.Db.HaQuanto((DateTime)Eval("DataHora"))) %> &middot; <span class="data-abs"><%# System.Web.HttpUtility.HtmlEncode(Eval("DataHora", "{0:dd/MM/yyyy HH:mm}")) %></span></asp:PlaceHolder>
+                                <%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
+                            <small><%# System.Web.HttpUtility.HtmlEncode(Eval("Observacao")) %></small>
                         </span>
                         <span class="mov-lado">
                             <span class="mov-fotos" runat="server" visible='<%# (int)Eval("QuantidadeFotos") > 0 %>' title="Possui fotos">
-                                <svg width="18" height="18" aria-hidden="true"><use href="Content/icones/icones.svg#camera"></use></svg>
+                                <svg width="18" height="18" aria-hidden="true">
+                                    <use href="Content/icones/icones.svg#camera"></use></svg>
                                 <%# Eval("QuantidadeFotos") %><span class="so-leitor"> foto(s)</span>
                             </span>
                             <span class="mov-seta" aria-hidden="true">&rsaquo;</span>

@@ -1,0 +1,49 @@
+services:
+  Inventario:
+    image: inventario-mono:6.12
+    container_name: Inventario
+    restart: unless-stopped
+
+    build:
+      context: .
+      dockerfile_inline: |
+        # O XSP 4.2 do Debian 12 falha com TypeLoadException (Mono.Security.Protocol.Tls).
+        # Esta imagem usa o repositório do projeto Mono; como o Debian 10 saiu de suporte,
+        # os pacotes do sistema vêm de archive.debian.org.
+        FROM mono:6.12
+
+        ENV DEBIAN_FRONTEND=noninteractive
+        ENV TZ=America/Sao_Paulo
+
+        RUN sed -i 's|deb.debian.org|archive.debian.org|g; s|security.debian.org|archive.debian.org|g; /buster-updates/d' /etc/apt/sources.list && \
+            apt-get update && \
+            apt-get install -y --no-install-recommends mono-xsp4 tzdata && \
+            ln -s /usr/share/zoneinfo/America/Sao_Paulo "/usr/share/zoneinfo/E. South America Standard Time" && \
+            rm -rf /var/lib/apt/lists/*
+            
+        COPY --chmod=755 <<'EOF' /entrypoint.sh
+        #!/bin/sh
+        set -e
+        RAIZ=/var/www/inventario
+        cd "$$RAIZ"
+        [ -f Web.config ] || { echo "Copie o site publicado (artefato site-N) para $$RAIZ"; exit 1; }
+        exec xsp4 --address 0.0.0.0 --port 80 --root "$$RAIZ" --nonstop --printlog
+        EOF
+
+        WORKDIR /var/www/inventario
+        EXPOSE 80
+        ENTRYPOINT ["/entrypoint.sh"]
+
+    ports:
+      - "8085:80"
+
+    volumes:
+      - Inventario_data:/var/www/inventario
+
+    environment:
+      TZ: America/Sao_Paulo
+    network_mode: bridge
+
+volumes:
+  Inventario_data:
+    external: true

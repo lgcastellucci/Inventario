@@ -23,7 +23,7 @@ Aplicação web, pensada para celular, que mostra onde está cada veículo (pelo
 ## Como configurar
 
 1. Abra `Inventario.sln` no Visual Studio em Windows e restaure os pacotes NuGet. Para executar localmente, use o IIS Express ou IIS com suporte a ASP.NET 4.8.
-2. Em um banco preparado para a aplicação, execute `Scripts_SQL/criar_tabelas.sql` pelo SSMS. O script cria tabelas e uma view com o prefixo `INV_`; verifique se elas já existem antes de executá-lo.
+2. No banco que a aplicação vai usar, execute `Scripts_SQL/criar_tabelas.sql` pelo SSMS. O script cria tabelas e uma view com o prefixo `INV_`; verifique se elas já existem antes de executá-lo.
 3. Para desenvolvimento, configure a conexão `Inventario` em `Web.config`. Esse arquivo é versionado: não envie credenciais reais ao Git. A transformação `Web.Debug.config` não é aplicada automaticamente ao iniciar com F5.
 4. O script cria uma conta inicial com senha fraca. Altere ou remova essa conta imediatamente e cadastre usuários com senhas fortes em `INV_Usuario`. As senhas são armazenadas em texto no banco; restrinja o acesso direto à tabela.
 

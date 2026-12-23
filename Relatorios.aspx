@@ -2,7 +2,10 @@
 
 <asp:Content ContentPlaceHolderID="Conteudo" runat="server">
     <h1>Relatórios</h1>
-    <button type="button" class="imprimir" onclick="window.print()"><svg width="20" height="20" aria-hidden="true"><use href="Content/icones/icones.svg#imprimir"></use></svg> Imprimir relat&oacute;rio</button>
+    <button type="button" class="imprimir" onclick="window.print()">
+        <svg width="20" height="20" aria-hidden="true">
+            <use href="Content/icones/icones.svg#imprimir"></use></svg>
+        Imprimir relat&oacute;rio</button>
     <div class="abas">
         <a id="abaLocais" runat="server" href="Relatorios.aspx?tipo=locais">Veículos por local</a>
         <a id="abaVeiculo" runat="server" href="Relatorios.aspx?tipo=veiculo">Movimentações do veículo</a>
@@ -15,15 +18,17 @@
                 <section class="relatorio-local">
                     <header>
                         <span>
-                            <b><%#: Eval("Nome") %></b>
-                            <small><%#: Eval("Cidade") %></small>
+                            <b><%# System.Web.HttpUtility.HtmlEncode(Eval("Nome")) %></b>
+                            <small><%# System.Web.HttpUtility.HtmlEncode(Eval("Cidade")) %></small>
                         </span>
                         <strong class="qtd"><%# ((System.Collections.Generic.List<string>)Eval("Veiculos")).Count %></strong>
                     </header>
                     <asp:Repeater runat="server" DataSource='<%# Eval("Veiculos") %>'>
-                        <HeaderTemplate><ul></HeaderTemplate>
+                        <HeaderTemplate>
+                            <ul>
+                        </HeaderTemplate>
                         <ItemTemplate>
-                            <li class="chassi"><%#: Container.DataItem %></li>
+                            <li class="chassi"><%# System.Web.HttpUtility.HtmlEncode(Container.DataItem) %></li>
                         </ItemTemplate>
                         <FooterTemplate></ul></FooterTemplate>
                     </asp:Repeater>
@@ -44,10 +49,10 @@
             </HeaderTemplate>
             <ItemTemplate>
                 <li class='<%# (bool)Eval("Cancelada") ? "cancelada" : "" %>'>
-                    <b><%#: Eval("Nome") %></b>
-                    <small><%#: Eval("Cidade") %> &middot; <%#: Eval("DataHora", "{0:dd/MM/yyyy HH:mm}") %><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
+                    <b><%# System.Web.HttpUtility.HtmlEncode(Eval("Nome")) %></b>
+                    <small><%# System.Web.HttpUtility.HtmlEncode(Eval("Cidade")) %> &middot; <%# System.Web.HttpUtility.HtmlEncode(Eval("DataHora", "{0:dd/MM/yyyy HH:mm}")) %><%# (bool)Eval("Cancelada") ? " (cancelada)" : "" %></small>
                     <asp:PlaceHolder runat="server" Visible='<%# !string.IsNullOrWhiteSpace((string)Eval("Observacao")) %>'>
-                        <small class="observacao"><%#: Eval("Observacao") %></small>
+                        <small class="observacao"><%# System.Web.HttpUtility.HtmlEncode(Eval("Observacao")) %></small>
                     </asp:PlaceHolder>
                 </li>
             </ItemTemplate>

@@ -22,12 +22,13 @@
         <header class="usuario-autenticado">
             <details class="menu-usuario">
                 <summary aria-label="Menu do usuário">
-                    <span><svg width="24" height="24" aria-hidden="true">
-                        <use href="Content/icones/icones.svg#usuario"></use></svg></span>
+                    <span>
+                        <svg width="24" height="24" aria-hidden="true">
+                            <use href="Content/icones/icones.svg#usuario"></use></svg></span>
                 </summary>
                 <div class="menu-usuario-opcoes">
-                    <a href='<%= ResolveUrl("~/Documentos/manual-instalacao.html") %>'>Como instalar</a>
-                    <a href='<%= ResolveUrl("~/Documentos/manual-usuario.html") %>'>Como usar</a>
+                    <a href="Documentos/manual-instalacao.html">Como instalar</a>
+                    <a href="Documentos/manual-usuario.html">Como usar</a>
                     <asp:Button runat="server" Text="Sair" CssClass="botao-sair" CausesValidation="false" OnClick="Sair" />
                 </div>
             </details>

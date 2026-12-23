@@ -14,16 +14,17 @@
             <li class='<%# ClasseData(((Inventario.MovimentacaoGeral)Container.DataItem).DataHora, Hoje) + (((Inventario.MovimentacaoGeral)Container.DataItem).Cancelada ? " movimentacao-cancelada" : "") %>'>
                 <div class="movimentacao-veiculo">
                     <span>
-                        <small class="rotulo">Chassi</small><span class="chassi"><%#: ((Inventario.MovimentacaoGeral)Container.DataItem).Chassi %></span>
+                        <small class="rotulo">Chassi</small><span class="chassi"><%# System.Web.HttpUtility.HtmlEncode(((Inventario.MovimentacaoGeral)Container.DataItem).Chassi) %></span>
                     </span>
                     <asp:PlaceHolder runat="server" Visible='<%# !string.IsNullOrWhiteSpace(((Inventario.MovimentacaoGeral)Container.DataItem).VeiculoObservacao) %>'>
-                        <span class="ocorrencia"><%#: ((Inventario.MovimentacaoGeral)Container.DataItem).VeiculoObservacao %></span>
+                        <span class="ocorrencia"><%# System.Web.HttpUtility.HtmlEncode(((Inventario.MovimentacaoGeral)Container.DataItem).VeiculoObservacao) %></span>
                     </asp:PlaceHolder>
                 </div>
-                <span><%#: ((Inventario.MovimentacaoGeral)Container.DataItem).DataHora.ToString("dd/MM/yyyy 'às' HH:mm") %><asp:PlaceHolder runat="server" Visible='<%# !string.IsNullOrWhiteSpace(((Inventario.MovimentacaoGeral)Container.DataItem).Usuario) %>'> · <%#: ((Inventario.MovimentacaoGeral)Container.DataItem).Usuario %></asp:PlaceHolder></span>
-                <strong class="movimentacao-trajeto"><%#: ((Inventario.MovimentacaoGeral)Container.DataItem).Trajeto %></strong>
+                <span><%# System.Web.HttpUtility.HtmlEncode(((Inventario.MovimentacaoGeral)Container.DataItem).DataHora.ToString("dd/MM/yyyy 'às' HH:mm")) %><asp:PlaceHolder runat="server" Visible='<%# !string.IsNullOrWhiteSpace(((Inventario.MovimentacaoGeral)Container.DataItem).Usuario) %>'>· <%# System.Web.HttpUtility.HtmlEncode(((Inventario.MovimentacaoGeral)Container.DataItem).Usuario) %></asp:PlaceHolder>
+                </span>
+                <strong class="movimentacao-trajeto"><%# System.Web.HttpUtility.HtmlEncode(((Inventario.MovimentacaoGeral)Container.DataItem).Trajeto) %></strong>
                 <asp:PlaceHolder runat="server" Visible='<%# !string.IsNullOrWhiteSpace(((Inventario.MovimentacaoGeral)Container.DataItem).Observacao) %>'>
-                    <span>Observação: <%#: ((Inventario.MovimentacaoGeral)Container.DataItem).Observacao %></span>
+                    <span>Observação: <%# System.Web.HttpUtility.HtmlEncode(((Inventario.MovimentacaoGeral)Container.DataItem).Observacao) %></span>
                 </asp:PlaceHolder>
                 <asp:PlaceHolder runat="server" Visible='<%# ((Inventario.MovimentacaoGeral)Container.DataItem).Cancelada %>'>
                     <strong>Movimentação cancelada</strong>
